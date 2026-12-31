@@ -15,21 +15,40 @@ from ecmwf.opendata import Client
 # ---------------------------------------------------------
 OUTPUT_DIR = "docs/data"
 META_PATH = os.path.join(OUTPUT_DIR, "metadata.json")
-GRIB_FILE = "aifs_tp.grib2"
-CHECK_FILE = "aifs_check.grib2"
 
 # Cakupan luas (30° LU – 23° LS, 77° BT – 159° BT)
 LAT_NORTH, LAT_SOUTH = 30.0, -23.0
 LON_WEST, LON_EAST = 77.0, 159.0
 
-# Rentang forecast maksimal ECMWF AIFS (360 jam = 15 hari)
-MAX_STEP = 360
-STEPS = list(range(0, MAX_STEP + 1, 6))
-
-# Faktor kehalusan gambar PNG (4x lebih halus seperti kontur)
-UPSCALE_FACTOR = 4
-
 WIB = timezone(timedelta(hours=7))
+
+# Daftar 3 model yang diproses (tanpa MSLP, hanya tp)
+MODELS = {
+    "aifs_single": {
+        "label": "AIFS Single",
+        "source": "azure",
+        "model": "aifs-single",
+        "type": "fc",
+        "max_step": 360,
+        "upscale": 4,   # 0.25° -> 0.0625° (halus)
+    },
+    "aifs_ens_cf": {
+        "label": "AIFS ENS Control (cf)",
+        "source": "azure",
+        "model": "aifs-ens",
+        "type": "cf",
+        "max_step": 360,
+        "upscale": 4,   # 0.25° -> 0.0625° (halus)
+    },
+    "ifs_hres": {
+        "label": "IFS HRES (0.1°)",
+        "source": "azure",
+        "model": "ifs",
+        "type": "fc",
+        "max_step": 240, # IFS HRES Open Data sampai 240 jam (10 hari)
+        "upscale": 2,   # 0.1° -> 0.05° (sudah sangat rapat)
+    },
+}
 
 # Skala 6 jaman (AIFS ENS Control)
 BOUNDS_6H = [0.5, 2, 4, 10, 25, 50, 100, 250]
@@ -50,7 +69,7 @@ def hex_to_rgb(hex_color):
 
 
 def save_geotiff(data, lons, lats, filepath):
-    """Simpan array 2D resolusi asli 0.25° sebagai GeoTIFF EPSG:4326 untuk hover mm."""
+    """Simpan array 2D resolusi asli sebagai GeoTIFF EPSG:4326 untuk hover mm."""
     if lats[0] < lats[-1]:
         data = np.flipud(data)
 
@@ -82,13 +101,12 @@ def save_geotiff(data, lons, lats, filepath):
         dst.write(data, 1)
 
 
-def save_smooth_png(data, lats, filepath, bounds, hex_colors):
-    """Pre-render PNG transparan yang sudah dihaluskan (bilinear 4x) agar browser 0% beban CPU."""
+def save_smooth_png(data, lats, filepath, bounds, hex_colors, upscale=4):
+    """Pre-render PNG transparan yang sudah dihaluskan agar browser 0% beban CPU."""
     if lats[0] < lats[-1]:
         data = np.flipud(data)
 
-    # Interpolasi bilinear 4x (order=1 cepat & bebas overshoot negatif)
-    smooth = zoom(np.clip(data.astype("float32"), 0, None), UPSCALE_FACTOR, order=1)
+    smooth = zoom(np.clip(data.astype("float32"), 0, None), upscale, order=1)
     h, w = smooth.shape
 
     rgba = np.zeros((h, w, 4), dtype=np.uint8)
@@ -107,69 +125,57 @@ def save_smooth_png(data, lats, filepath, bounds, hex_colors):
     img.save(filepath, format="PNG", optimize=True)
 
 
-def get_existing_meta():
-    if not os.path.exists(META_PATH):
-        return None, 0
-    try:
-        with open(META_PATH, "r") as f:
-            meta = json.load(f)
-            run_utc = meta.get("run_utc")
-            max_step = 0
-            if meta.get("rain_6h"):
-                max_step = max(item["step"] for item in meta["rain_6h"])
-            return run_utc, max_step
-    except Exception:
-        return None, 0
+def load_existing_meta():
+    if os.path.exists(META_PATH):
+        try:
+            with open(META_PATH, "r") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"models": {}}
 
 
-def cleanup_temp():
-    for f in [GRIB_FILE, CHECK_FILE]:
+def cleanup_temp(files):
+    for f in files:
         if os.path.exists(f):
             os.remove(f)
     for idx_file in glob.glob("*.idx"):
         os.remove(idx_file)
 
 
-def main():
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    client = Client(source="azure", model="aifs-single")
+def process_model(key, cfg, existing_models):
+    grib_file = f"{key}_tp.grib2"
+    check_file = f"{key}_check.grib2"
+    model_dir = os.path.join(OUTPUT_DIR, key)
+    os.makedirs(model_dir, exist_ok=True)
 
-    print("1. Mengecek waktu run model terbaru di Azure...")
-    client.retrieve(
-        type="fc",
-        step=[0],
-        param="tp",
-        target=CHECK_FILE,
-    )
-    ds_check = xr.open_dataset(CHECK_FILE, engine="cfgrib")
+    client = Client(source=cfg["source"], model=cfg["model"])
+    steps = list(range(0, cfg["max_step"] + 1, 6))
+
+    print(f"\n=== [{cfg['label']}] Mengecek run terbaru... ===")
+    client.retrieve(type=cfg["type"], step=[0], param="tp", target=check_file)
+    ds_check = xr.open_dataset(check_file, engine="cfgrib")
     run_dt_utc = datetime.fromtimestamp(
         np.datetime64(ds_check["tp"].time.values, "s").astype(int), tz=timezone.utc
     )
     ds_check.close()
     latest_run_utc = run_dt_utc.strftime("%Y-%m-%d %H:%M UTC")
 
-    existing_run_utc, existing_steps = get_existing_meta()
-    if existing_run_utc == latest_run_utc and existing_steps >= MAX_STEP:
-        print(f"SKIP: Data run {latest_run_utc} sudah lengkap sampai +{existing_steps}j.")
-        cleanup_temp()
-        return
+    old_info = existing_models.get(key)
+    if old_info and old_info.get("run_utc") == latest_run_utc and old_info.get("rain_6h"):
+        max_old = max(item["step"] for item in old_info["rain_6h"])
+        if max_old >= cfg["max_step"]:
+            print(f"SKIP [{cfg['label']}]: Run {latest_run_utc} sudah lengkap (+{max_old}j).")
+            cleanup_temp([check_file])
+            return old_info
 
-    print(f"Run baru/belum lengkap: {latest_run_utc} (sebelumnya: {existing_run_utc}, +{existing_steps}j)")
+    print(f"Mengunduh [{cfg['label']}] {latest_run_utc} (0–{cfg['max_step']}j)...")
+    client.retrieve(type=cfg["type"], step=steps, param="tp", target=grib_file)
 
-    print("2. Mengunduh seluruh data ECMWF AIFS (aifs-single, param=tp)...")
-    client.retrieve(
-        type="fc",
-        step=STEPS,
-        param="tp",
-        target=GRIB_FILE,
-    )
-
-    # Hapus file .tif dan .png lama
-    for old_file in glob.glob(os.path.join(OUTPUT_DIR, "*.tif")) + glob.glob(os.path.join(OUTPUT_DIR, "*.png")):
+    for old_file in glob.glob(os.path.join(model_dir, "*.tif")) + glob.glob(os.path.join(model_dir, "*.png")):
         os.remove(old_file)
 
-    print("3. Membaca dan memotong wilayah...")
-    ds = xr.open_dataset(GRIB_FILE, engine="cfgrib")
+    ds = xr.open_dataset(grib_file, engine="cfgrib")
     tp = ds["tp"]
 
     if tp.longitude.max() > 180:
@@ -191,17 +197,15 @@ def main():
         [float(lats.max()), float(lons.max())],
     ]
 
-    metadata = {
-        "model": "ECMWF AIFS (aifs-single)",
+    model_meta = {
+        "label": cfg["label"],
         "run_utc": latest_run_utc,
         "run_wib": run_dt_wib.strftime("%d %b %Y %H:%M WIB"),
-        "v": int(datetime.now(timezone.utc).timestamp()),
         "bounds": bounds_leaflet,
         "rain_6h": [],
         "rain_24h": [],
     }
 
-    print("4. Menyimpan PNG & GeoTIFF curah hujan 6 jaman...")
     for s in sorted(tp_by_step.keys()):
         if s == 0 or (s - 6) not in tp_by_step:
             continue
@@ -211,17 +215,16 @@ def main():
         tif_name = f"6h_{s:03d}.tif"
         png_name = f"6h_{s:03d}.png"
 
-        save_geotiff(rain_6h, lons, lats, os.path.join(OUTPUT_DIR, tif_name))
-        save_smooth_png(rain_6h, lats, os.path.join(OUTPUT_DIR, png_name), BOUNDS_6H, COLORS_6H)
+        save_geotiff(rain_6h, lons, lats, os.path.join(model_dir, tif_name))
+        save_smooth_png(rain_6h, lats, os.path.join(model_dir, png_name), BOUNDS_6H, COLORS_6H, cfg["upscale"])
 
-        metadata["rain_6h"].append({
+        model_meta["rain_6h"].append({
             "step": s,
-            "file": f"data/{tif_name}",
-            "img": f"data/{png_name}",
+            "file": f"data/{key}/{tif_name}",
+            "img": f"data/{key}/{png_name}",
             "label": f"{start_wib.strftime('%d %b %H:%M')} - {end_wib.strftime('%H:%M WIB')} (+{s}j)",
         })
 
-    print("5. Menyimpan PNG & GeoTIFF curah hujan harian (00–00 UTC)...")
     for s in sorted(tp_by_step.keys()):
         if s < 24 or s % 24 != 0 or (s - 24) not in tp_by_step:
             continue
@@ -231,21 +234,44 @@ def main():
         tif_name = f"24h_{s:03d}.tif"
         png_name = f"24h_{s:03d}.png"
 
-        save_geotiff(rain_24h, lons, lats, os.path.join(OUTPUT_DIR, tif_name))
-        save_smooth_png(rain_24h, lats, os.path.join(OUTPUT_DIR, png_name), BOUNDS_24H, COLORS_24H)
+        save_geotiff(rain_24h, lons, lats, os.path.join(model_dir, tif_name))
+        save_smooth_png(rain_24h, lats, os.path.join(model_dir, png_name), BOUNDS_24H, COLORS_24H, cfg["upscale"])
 
-        metadata["rain_24h"].append({
+        model_meta["rain_24h"].append({
             "step": s,
-            "file": f"data/{tif_name}",
-            "img": f"data/{png_name}",
+            "file": f"data/{key}/{tif_name}",
+            "img": f"data/{key}/{png_name}",
             "label": f"Hari ke-{s // 24}: {start_wib.strftime('%d %b %H:%M')} - {end_wib.strftime('%d %b %H:%M WIB')}",
         })
 
-    with open(META_PATH, "w") as f:
-        json.dump(metadata, f, indent=2)
+    ds.close()
+    cleanup_temp([grib_file, check_file])
+    print(f"Selesai [{cfg['label']}]!")
+    return model_meta
 
-    cleanup_temp()
-    print(f"Selesai! Run {latest_run_utc} tersimpan di {OUTPUT_DIR}/")
+
+def main():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    existing = load_existing_meta()
+    existing_models = existing.get("models", {})
+
+    new_meta = {
+        "v": int(datetime.now(timezone.utc).timestamp()),
+        "models": {},
+    }
+
+    for key, cfg in MODELS.items():
+        try:
+            new_meta["models"][key] = process_model(key, cfg, existing_models)
+        except Exception as e:
+            print(f"ERROR [{cfg['label']}]: {e}")
+            if key in existing_models:
+                new_meta["models"][key] = existing_models[key]
+
+    with open(META_PATH, "w") as f:
+        json.dump(new_meta, f, indent=2)
+
+    print(f"\nSemua model selesai diproses -> {META_PATH}")
 
 
 if __name__ == "__main__":
