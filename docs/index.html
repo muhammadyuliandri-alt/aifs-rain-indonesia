@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prediksi Curah Hujan AIFS (Pre-rendered PNG + GeoTIFF)</title>
+  <title>Prediksi Curah Hujan (AIFS Single, AIFS ENS CF, IFS HRES)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     body, html { margin: 0; padding: 0; height: 100%; font-family: system-ui, sans-serif; }
@@ -20,8 +20,37 @@
     #header h1 { margin: 0 0 4px; font-size: 15px; }
     #header .meta { font-size: 12px; color: #b0c4de; }
 
+    /* Tombol Menu Garis 3 (Hamburger) */
+    #menu-toggle {
+      position: absolute; top: 12px; right: 12px; z-index: 1001;
+      width: 42px; height: 42px; padding: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(20, 27, 40, 0.92); color: #f0f4f8;
+      border: 1px solid #334e68; border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      cursor: pointer; backdrop-filter: blur(6px);
+    }
+    #menu-toggle:hover { background: rgba(30, 41, 59, 0.98); }
+    #menu-toggle svg {
+      width: 22px; height: 22px; stroke: currentColor;
+      stroke-width: 2.2; stroke-linecap: round; fill: none;
+    }
+
+    /* Panel Kontrol Model yang muncul saat garis 3 diklik */
+    #menu-panel {
+      top: 62px; right: 12px; width: 250px;
+      display: none; border: 1px solid #334e68;
+    }
+    #menu-panel.open { display: block; }
+    #menu-panel label { display: block; font-size: 11px; color: #cbd5e1; margin: 10px 0 4px; }
+    #menu-panel select {
+      width: 100%; padding: 7px 10px; border-radius: 6px;
+      border: 1px solid #455a75; background: #1e293b; color: #fff; font-size: 13px;
+    }
+    #opacity-slider { width: 100%; cursor: pointer; }
+
     #hover-box {
-      top: 12px; right: 12px; min-width: 175px;
+      top: 12px; right: 62px; min-width: 165px;
       font-size: 13px; border: 1px solid #334e68;
     }
     #hover-val { font-size: 20px; font-weight: 700; color: #64b5f6; margin-top: 2px; }
@@ -48,13 +77,12 @@
     .legend-bar div { flex: 1; }
     .legend-ticks { display: flex; justify-content: space-between; width: 220px; color: #cbd5e1; font-size: 9.5px; }
 
-    /* Transisi True Cross-Dissolve hanya pada opacity */
+    /* True Cross-Dissolve hanya pada opacity */
     .leaflet-image-layer.dissolve-layer {
       transition: opacity 0.35s ease-in-out;
       will-change: opacity;
     }
-
-    /* Saat peta di-zoom, sinkronkan transform secara instan agar tidak ada delay */
+    /* Bebas delay saat zoom in/out */
     .leaflet-zoom-anim .leaflet-image-layer {
       transition: transform 0.25s cubic-bezier(0, 0, 0.25, 1) !important;
     }
@@ -65,7 +93,7 @@
 <div id="map"></div>
 
 <div id="header" class="panel">
-  <h1>Prediksi Curah Hujan ECMWF AIFS</h1>
+  <h1 id="model-title">Prediksi Curah Hujan</h1>
   <div class="meta" id="run-info">Memuat data terbaru...</div>
 </div>
 
@@ -73,6 +101,21 @@
   <div style="font-size:11px; color:#cbd5e1;">Sorot peta untuk nilai hujan</div>
   <div id="hover-val">- mm</div>
   <div id="hover-coord">Lat: -, Lon: -</div>
+</div>
+
+<button id="menu-toggle" type="button" aria-label="Buka menu model" aria-expanded="false" aria-controls="menu-panel"></button>
+
+<div id="menu-panel" class="panel">
+  <strong style="font-size:14px;">Pilih Model Cuaca</strong>
+  <label for="model-select">Model ECMWF Open Data</label>
+  <select id="model-select">
+    <option value="aifs_single">AIFS Single (0.25°)</option>
+    <option value="aifs_ens_cf">AIFS ENS Control / cf (0.25°)</option>
+    <option value="ifs_hres">IFS HRES (0.1°)</option>
+  </select>
+
+  <label for="opacity-slider">Transparansi Layer</label>
+  <input id="opacity-slider" type="range" min="0" max="1" step="0.05" value="0.75" />
 </div>
 
 <div id="controls" class="panel">
@@ -101,10 +144,7 @@
 <script src="https://unpkg.com/georaster@1.6.0/dist/georaster.browser.bundle.min.js"></script>
 <script src="https://unpkg.com/topojson-client@3"></script>
 <script>
-  const DATA_BOUNDS = L.latLngBounds(
-    [-23.0, 77.0],  // Batas Selatan-Barat (23° LS, 77° BT)
-    [30.0, 159.0]   // Batas Utara-Timur (30° LU, 159° BT)
-  );
+  const DATA_BOUNDS = L.latLngBounds([-23.0, 77.0], [30.0, 159.0]);
 
   const map = L.map("map", {
     maxBounds: DATA_BOUNDS,
@@ -114,29 +154,24 @@
     markerZoomAnimation: true
   }).setView([-2.5, 118], 5);
 
-  // Basemap gelap dasar (Esri gratis tanpa API key)
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-    attribution: "Tiles &copy; Esri | Data: ECMWF AIFS Open Data",
+    attribution: "Tiles &copy; Esri | Data: ECMWF Open Data",
     maxZoom: 12
   }).addTo(map);
 
-  // Pane khusus layer hujan (transparansi sekali di level pane agar bebas kedip)
   const weatherPane = map.createPane("weatherPane");
   weatherPane.style.zIndex = 400;
   weatherPane.style.opacity = "0.75";
 
-  // Pane khusus batas wilayah, garis pantai & label di ATAS layer hujan
   const borderPane = map.createPane("borderPane");
   borderPane.style.zIndex = 450;
   borderPane.style.pointerEvents = "none";
 
-  // Label nama tempat & batas wilayah transparan
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
     pane: "borderPane",
     maxZoom: 12
   }).addTo(map);
 
-  // Garis pantai & batas negara bersih (tanpa garis lurus antimeridian 180°)
   fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
     .then((res) => res.json())
     .then((world) => {
@@ -150,16 +185,11 @@
       L.geoJSON(mesh, {
         pane: "borderPane",
         interactive: false,
-        style: {
-          color: "rgba(255, 255, 255, 0.75)",
-          weight: 0.9,
-          fill: false
-        }
+        style: { color: "rgba(255, 255, 255, 0.75)", weight: 0.9, fill: false }
       }).addTo(map);
     })
     .catch(() => {});
 
-  // Skala warna legenda
   const COLORS_6H = ["#00ffff", "#0080ff", "#0000ff", "#c800ff", "#ff00ff", "#ff8000", "#ff0000"];
   const COLORS_24H = [
     "#e6e6e6", "#bcf5bc", "#7ef27e", "#55ea00",
@@ -168,6 +198,7 @@
   ];
 
   let metadata = null;
+  let currentModelKey = "aifs_single";
   let currentMode = "6h";
   let currentStep = 0;
   let activeOverlay = null;
@@ -178,6 +209,42 @@
 
   const blobCache = new Map();
   const georasterCache = new Map();
+
+  // Logika Menu Garis 3 (Hamburger)
+  const menuToggle = document.getElementById("menu-toggle");
+  const menuPanel = document.getElementById("menu-panel");
+  const modelSelect = document.getElementById("model-select");
+  const opacitySlider = document.getElementById("opacity-slider");
+
+  const ICON_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>';
+  const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+
+  function setMenuOpen(isOpen) {
+    menuPanel.classList.toggle("open", isOpen);
+    menuToggle.innerHTML = isOpen ? ICON_CLOSE : ICON_MENU;
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  setMenuOpen(false);
+  menuToggle.addEventListener("click", () => setMenuOpen(!menuPanel.classList.contains("open")));
+  map.on("click", () => { if (menuPanel.classList.contains("open")) setMenuOpen(false); });
+
+  modelSelect.addEventListener("change", (e) => {
+    currentModelKey = e.target.value;
+    updateHeader();
+    setMode(currentMode);
+  });
+
+  opacitySlider.addEventListener("input", (e) => {
+    weatherPane.style.opacity = e.target.value;
+  });
+
+  function updateHeader() {
+    const m = metadata?.models?.[currentModelKey];
+    if (!m) return;
+    document.getElementById("model-title").innerText = `Curah Hujan — ${m.label}`;
+    document.getElementById("run-info").innerText = `Model Run: ${m.run_utc}`;
+  }
 
   function updateLegend(mode) {
     const titleEl = document.getElementById("legend-title");
@@ -199,7 +266,6 @@
     }
   }
 
-  // Interpolasi Bilinear untuk pembacaan nilai mm saat hover
   function getPixelValue(lat, lng, g = currentGeoraster) {
     if (!g) return null;
     if (lng < g.xmin || lng > g.xmax || lat < g.ymin || lat > g.ymax) return null;
@@ -237,7 +303,8 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft") stepRelative(-1);
+    if (e.key === "Escape" && menuPanel.classList.contains("open")) setMenuOpen(false);
+    else if (e.key === "ArrowLeft") stepRelative(-1);
     else if (e.key === "ArrowRight") stepRelative(1);
   });
 
@@ -245,7 +312,11 @@
     try {
       const res = await fetch("data/metadata.json?t=" + Date.now());
       metadata = await res.json();
-      document.getElementById("run-info").innerText = `Model Run: ${metadata.run_utc}`;
+      if (!metadata.models || !metadata.models[currentModelKey]) {
+        currentModelKey = Object.keys(metadata.models)[0];
+      }
+      modelSelect.value = currentModelKey;
+      updateHeader();
       setMode("6h");
     } catch (err) {
       document.getElementById("run-info").innerText =
@@ -254,10 +325,11 @@
   }
 
   function getFrames() {
-    return currentMode === "6h" ? metadata.rain_6h : metadata.rain_24h;
+    const m = metadata?.models?.[currentModelKey];
+    if (!m) return [];
+    return currentMode === "6h" ? m.rain_6h : m.rain_24h;
   }
 
-  // Preload semua PNG & GeoTIFF ke RAM secara non-blocking
   async function preloadAllToRAM(frames) {
     if (!frames || !frames.length) return;
     if (preloadController) preloadController.abort();
@@ -282,7 +354,6 @@
           } catch (e) {}
         }
       }
-
       if (f.file) {
         const tifUrl = f.file + cacheTag;
         if (!georasterCache.has(tifUrl)) {
@@ -296,7 +367,6 @@
         }
       }
     });
-
     await Promise.all(tasks);
   }
 
@@ -311,8 +381,9 @@
     const frames = getFrames();
     const slider = document.getElementById("slider");
     slider.max = Math.max(0, frames.length - 1);
-    slider.value = 0;
-    showFrame(0);
+    const clampedIdx = Math.min(currentStep, Math.max(0, frames.length - 1));
+    slider.value = clampedIdx;
+    showFrame(clampedIdx);
     preloadAllToRAM(frames);
   }
 
@@ -335,7 +406,6 @@
 
     document.getElementById("time-label").innerText = frame.label;
 
-    // 1. Update data GeoTIFF untuk hover nilai mm
     const tifUrl = frame.file + cacheTag;
     if (georasterCache.has(tifUrl)) {
       currentGeoraster = georasterCache.get(tifUrl);
@@ -350,12 +420,11 @@
         .catch(() => {});
     }
 
-    // 2. True Cross-Dissolve dengan PNG dari RAM
     const rawImgUrl = frame.img + cacheTag;
     const fastUrl = blobCache.get(rawImgUrl) || rawImgUrl;
-    const bounds = metadata.bounds || [[-23.0, 77.0], [30.0, 159.0]];
+    const modelBounds = metadata.models[currentModelKey].bounds || [[-23.0, 77.0], [30.0, 159.0]];
 
-    const incoming = L.imageOverlay(fastUrl, bounds, {
+    const incoming = L.imageOverlay(fastUrl, modelBounds, {
       opacity: 0,
       pane: "weatherPane",
       interactive: false,
@@ -378,7 +447,6 @@
         if (old && old !== incoming && map.hasLayer(old)) {
           map.removeLayer(old);
         }
-        // Lepas class transisi setelah fade-in selesai supaya saat zoom 100% bebas delay
         const el = incoming.getElement();
         if (el) el.classList.remove("dissolve-layer");
       }, 380);
