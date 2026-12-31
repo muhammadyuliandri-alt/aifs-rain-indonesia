@@ -20,7 +20,7 @@ LON_WEST, LON_EAST = 95.0, 141.0
 
 # Rentang forecast: 0 s/d 120 jam (5 hari, kelipatan 6 jam).
 # Bisa dinaikkan hingga 360 untuk 15 hari penuh.
-MAX_STEP = 120
+MAX_STEP = 360
 STEPS = list(range(0, MAX_STEP + 1, 6))
 
 WIB = timezone(timedelta(hours=7))
