@@ -1,0 +1,46 @@
+name: Update AIFS Rainfall Map
+
+on:
+  schedule:
+    # Jalan otomatis setiap 6 jam (menyesuaikan rilis run 00, 06, 12, 18 UTC)
+    - cron: "30 1,7,13,19 * * *"
+  workflow_dispatch: # Agar bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system library eccodes (wajib untuk cfgrib)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libeccodes-dev libeccodes-tools
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run AIFS processing script
+        run: python scripts/process_aifs.py
+
+      - name: Commit & Push updated GeoTIFF maps
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add docs/data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update AIFS GeoTIFF rainfall forecast maps"
+            git push
+          else
+            echo "Tidak ada perubahan data baru."
+          fi
