@@ -43,10 +43,10 @@
 
     #legend { bottom: 24px; right: 12px; font-size: 11px; }
     .legend-bar {
-      display: flex; height: 10px; width: 200px; border-radius: 3px; overflow: hidden; margin: 4px 0;
+      display: flex; height: 12px; width: 220px; border-radius: 3px; overflow: hidden; margin: 4px 0;
     }
     .legend-bar div { flex: 1; }
-    .legend-ticks { display: flex; justify-content: space-between; width: 200px; color: #cbd5e1; }
+    .legend-ticks { display: flex; justify-content: space-between; width: 220px; color: #cbd5e1; font-size: 10px; }
   </style>
 </head>
 <body>
@@ -68,7 +68,7 @@
   <div class="row">
     <div class="btn-group">
       <button id="btn-6h" class="active" onclick="setMode('6h')">6 Jaman</button>
-      <button id="btn-24h" onclick="setMode('24h')">Harian (24j)</button>
+      <button id="btn-24h" onclick="setMode('24h')">Harian (00–00 UTC)</button>
       <button id="btn-prev" onclick="stepRelative(-1)" title="Sebelumnya">⏮</button>
       <button id="btn-play" onclick="togglePlay()">▶ Play</button>
       <button id="btn-next" onclick="stepRelative(1)" title="Berikutnya">⏭</button>
@@ -82,20 +82,8 @@
 
 <div id="legend" class="panel">
   <div id="legend-title">Curah Hujan 6 Jaman (mm)</div>
-  <div class="legend-bar">
-    <div style="background:#a6f28f"></div>
-    <div style="background:#3dba3d"></div>
-    <div style="background:#61b8ff"></div>
-    <div style="background:#0000e1"></div>
-    <div style="background:#faf500"></div>
-    <div style="background:#e6c300"></div>
-    <div style="background:#ff9600"></div>
-    <div style="background:#ff0000"></div>
-    <div style="background:#c800c8"></div>
-  </div>
-  <div class="legend-ticks" id="legend-ticks">
-    <span>0.5</span><span>5</span><span>20</span><span>50</span><span>100+</span>
-  </div>
+  <div class="legend-bar" id="legend-bar"></div>
+  <div class="legend-ticks" id="legend-ticks"></div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -104,20 +92,22 @@
 <script>
   const map = L.map("map").setView([-2.5, 118], 5);
 
-  // Basemap gelap gratis tanpa API Key
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
     attribution: "Tiles &copy; Esri | Data: ECMWF AIFS Open Data",
     maxZoom: 12
   }).addTo(map);
 
-  // Pane khusus agar transparansi diterapkan sekali di level pane (bebas kedip)
   const weatherPane = map.createPane("weatherPane");
   weatherPane.style.zIndex = 400;
   weatherPane.style.opacity = "0.75";
 
-  const COLORS = ["#a6f28f", "#3dba3d", "#61b8ff", "#0000e1", "#faf500", "#e6c300", "#ff9600", "#ff0000", "#c800c8"];
-  const BOUNDS_6H  = [0.5, 2, 5, 10, 20, 35, 50, 75, 100];
-  const BOUNDS_24H = [0.5, 5, 10, 20, 35, 50, 75, 100, 150];
+  // Skala 6 jaman sesuai gambar AIFS ENS Control
+  const BOUNDS_6H = [0.5, 2, 4, 10, 25, 50, 100, 250];
+  const COLORS_6H = ["#00ffff", "#0080ff", "#0000ff", "#c800ff", "#ff00ff", "#ff8000", "#ff0000"];
+
+  // Skala harian (00 UTC - 00 UTC) sesuai tabel intensitas
+  const BOUNDS_24H = [0.5, 20, 50, 100, 150];
+  const COLORS_24H = ["#2ecc71", "#f1c40f", "#e67e22", "#e74c3c", "#9b59b6"];
 
   let metadata = null;
   let currentMode = "6h";
@@ -131,10 +121,27 @@
   function getColor(val) {
     if (val === null || val === undefined || isNaN(val) || val < 0.5) return null;
     const bounds = currentMode === "6h" ? BOUNDS_6H : BOUNDS_24H;
-    for (let i = bounds.length - 1; i >= 0; i--) {
-      if (val >= bounds[i]) return COLORS[i];
+    const colors = currentMode === "6h" ? COLORS_6H : COLORS_24H;
+    for (let i = colors.length - 1; i >= 0; i--) {
+      if (val >= bounds[i]) return colors[i];
     }
     return null;
+  }
+
+  function updateLegend(mode) {
+    const titleEl = document.getElementById("legend-title");
+    const barEl = document.getElementById("legend-bar");
+    const ticksEl = document.getElementById("legend-ticks");
+
+    if (mode === "6h") {
+      titleEl.innerText = "Curah Hujan 6 Jaman (mm)";
+      barEl.innerHTML = COLORS_6H.map((c) => `<div style="background:${c}"></div>`).join("");
+      ticksEl.innerHTML = "<span>0.5</span><span>2</span><span>4</span><span>10</span><span>25</span><span>50</span><span>100</span><span>250</span>";
+    } else {
+      titleEl.innerText = "Curah Hujan Harian 00–00 UTC (mm)";
+      barEl.innerHTML = COLORS_24H.map((c) => `<div style="background:${c}"></div>`).join("");
+      ticksEl.innerHTML = "<span>0.5</span><span>20</span><span>50</span><span>100</span><span>150</span><span>>150</span>";
+    }
   }
 
   function getPixelValue(lat, lng) {
@@ -167,8 +174,7 @@
     try {
       const res = await fetch("data/metadata.json?t=" + Date.now());
       metadata = await res.json();
-      document.getElementById("run-info").innerText =
-        `Model Run: ${metadata.run_wib} (${metadata.run_utc})`;
+      document.getElementById("run-info").innerText = `Model Run: ${metadata.run_utc}`;
       setMode("6h");
     } catch (err) {
       document.getElementById("run-info").innerText =
@@ -199,12 +205,7 @@
 
     document.getElementById("btn-6h").classList.toggle("active", mode === "6h");
     document.getElementById("btn-24h").classList.toggle("active", mode === "24h");
-    document.getElementById("legend-title").innerText =
-      mode === "6h" ? "Curah Hujan 6 Jaman (mm)" : "Curah Hujan Harian / 24j (mm)";
-    document.getElementById("legend-ticks").innerHTML =
-      mode === "6h"
-        ? "<span>0.5</span><span>5</span><span>20</span><span>50</span><span>100+</span>"
-        : "<span>0.5</span><span>10</span><span>35</span><span>75</span><span>150+</span>";
+    updateLegend(mode);
 
     const frames = getFrames();
     const slider = document.getElementById("slider");
@@ -248,7 +249,6 @@
     incoming.addTo(map);
     incoming.bringToFront();
 
-    // Hapus layer lama setelah layer baru selesai dirender (bebas kedip)
     const old = activeOverlay;
     activeOverlay = incoming;
     if (old && old !== incoming) {
