@@ -89,8 +89,9 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/georaster@1.6.0/dist/georaster.browser.bundle.min.js"></script>
 <script src="https://unpkg.com/georaster-layer-for-leaflet@3.10.0/dist/georaster-layer-for-leaflet.min.js"></script>
+<script src="https://unpkg.com/topojson-client@3"></script>
 <script>
-  const map = L.map("map").setView([-2.5, 118], 5);
+  const map = L.map("map").setView([3.5, 118], 4);
 
   // Basemap gelap dasar (Esri gratis tanpa API key)
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
@@ -108,10 +109,28 @@
   borderPane.style.zIndex = 450;
   borderPane.style.pointerEvents = "none";
 
+  // Label nama tempat & batas wilayah transparan
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
     pane: "borderPane",
     maxZoom: 12
   }).addTo(map);
+
+  // Garis pantai & batas negara tegas di atas layer hujan
+  fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
+    .then((res) => res.json())
+    .then((world) => {
+      const countries = topojson.feature(world, world.objects.countries);
+      L.geoJSON(countries, {
+        pane: "borderPane",
+        interactive: false,
+        style: {
+          color: "rgba(255, 255, 255, 0.75)",
+          weight: 0.9,
+          fill: false
+        }
+      }).addTo(map);
+    })
+    .catch(() => {});
 
   // Skala 6 jaman (AIFS ENS Control)
   const BOUNDS_6H = [0.5, 2, 4, 10, 25, 50, 100, 250];
