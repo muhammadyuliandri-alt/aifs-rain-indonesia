@@ -1,0 +1,1262 @@
+{
+  "v": 1798751499,
+  "models": {
+    "aifs_single": {
+      "label": "AIFS Single",
+      "run_utc": "2026-12-31 12:00 UTC",
+      "run_wib": "31 Dec 2026 19:00 WIB",
+      "bounds": [
+        [
+          -23.0,
+          77.0
+        ],
+        [
+          30.0,
+          159.0
+        ]
+      ],
+      "rain_6h": [
+        {
+          "step": 6,
+          "file": "data/aifs_single/6h_006.tif",
+          "img": "data/aifs_single/6h_006.png",
+          "label": "31 Dec 19:00 - 01:00 WIB (+6j)"
+        },
+        {
+          "step": 12,
+          "file": "data/aifs_single/6h_012.tif",
+          "img": "data/aifs_single/6h_012.png",
+          "label": "01 Jan 01:00 - 07:00 WIB (+12j)"
+        },
+        {
+          "step": 18,
+          "file": "data/aifs_single/6h_018.tif",
+          "img": "data/aifs_single/6h_018.png",
+          "label": "01 Jan 07:00 - 13:00 WIB (+18j)"
+        },
+        {
+          "step": 24,
+          "file": "data/aifs_single/6h_024.tif",
+          "img": "data/aifs_single/6h_024.png",
+          "label": "01 Jan 13:00 - 19:00 WIB (+24j)"
+        },
+        {
+          "step": 30,
+          "file": "data/aifs_single/6h_030.tif",
+          "img": "data/aifs_single/6h_030.png",
+          "label": "01 Jan 19:00 - 01:00 WIB (+30j)"
+        },
+        {
+          "step": 36,
+          "file": "data/aifs_single/6h_036.tif",
+          "img": "data/aifs_single/6h_036.png",
+          "label": "02 Jan 01:00 - 07:00 WIB (+36j)"
+        },
+        {
+          "step": 42,
+          "file": "data/aifs_single/6h_042.tif",
+          "img": "data/aifs_single/6h_042.png",
+          "label": "02 Jan 07:00 - 13:00 WIB (+42j)"
+        },
+        {
+          "step": 48,
+          "file": "data/aifs_single/6h_048.tif",
+          "img": "data/aifs_single/6h_048.png",
+          "label": "02 Jan 13:00 - 19:00 WIB (+48j)"
+        },
+        {
+          "step": 54,
+          "file": "data/aifs_single/6h_054.tif",
+          "img": "data/aifs_single/6h_054.png",
+          "label": "02 Jan 19:00 - 01:00 WIB (+54j)"
+        },
+        {
+          "step": 60,
+          "file": "data/aifs_single/6h_060.tif",
+          "img": "data/aifs_single/6h_060.png",
+          "label": "03 Jan 01:00 - 07:00 WIB (+60j)"
+        },
+        {
+          "step": 66,
+          "file": "data/aifs_single/6h_066.tif",
+          "img": "data/aifs_single/6h_066.png",
+          "label": "03 Jan 07:00 - 13:00 WIB (+66j)"
+        },
+        {
+          "step": 72,
+          "file": "data/aifs_single/6h_072.tif",
+          "img": "data/aifs_single/6h_072.png",
+          "label": "03 Jan 13:00 - 19:00 WIB (+72j)"
+        },
+        {
+          "step": 78,
+          "file": "data/aifs_single/6h_078.tif",
+          "img": "data/aifs_single/6h_078.png",
+          "label": "03 Jan 19:00 - 01:00 WIB (+78j)"
+        },
+        {
+          "step": 84,
+          "file": "data/aifs_single/6h_084.tif",
+          "img": "data/aifs_single/6h_084.png",
+          "label": "04 Jan 01:00 - 07:00 WIB (+84j)"
+        },
+        {
+          "step": 90,
+          "file": "data/aifs_single/6h_090.tif",
+          "img": "data/aifs_single/6h_090.png",
+          "label": "04 Jan 07:00 - 13:00 WIB (+90j)"
+        },
+        {
+          "step": 96,
+          "file": "data/aifs_single/6h_096.tif",
+          "img": "data/aifs_single/6h_096.png",
+          "label": "04 Jan 13:00 - 19:00 WIB (+96j)"
+        },
+        {
+          "step": 102,
+          "file": "data/aifs_single/6h_102.tif",
+          "img": "data/aifs_single/6h_102.png",
+          "label": "04 Jan 19:00 - 01:00 WIB (+102j)"
+        },
+        {
+          "step": 108,
+          "file": "data/aifs_single/6h_108.tif",
+          "img": "data/aifs_single/6h_108.png",
+          "label": "05 Jan 01:00 - 07:00 WIB (+108j)"
+        },
+        {
+          "step": 114,
+          "file": "data/aifs_single/6h_114.tif",
+          "img": "data/aifs_single/6h_114.png",
+          "label": "05 Jan 07:00 - 13:00 WIB (+114j)"
+        },
+        {
+          "step": 120,
+          "file": "data/aifs_single/6h_120.tif",
+          "img": "data/aifs_single/6h_120.png",
+          "label": "05 Jan 13:00 - 19:00 WIB (+120j)"
+        },
+        {
+          "step": 126,
+          "file": "data/aifs_single/6h_126.tif",
+          "img": "data/aifs_single/6h_126.png",
+          "label": "05 Jan 19:00 - 01:00 WIB (+126j)"
+        },
+        {
+          "step": 132,
+          "file": "data/aifs_single/6h_132.tif",
+          "img": "data/aifs_single/6h_132.png",
+          "label": "06 Jan 01:00 - 07:00 WIB (+132j)"
+        },
+        {
+          "step": 138,
+          "file": "data/aifs_single/6h_138.tif",
+          "img": "data/aifs_single/6h_138.png",
+          "label": "06 Jan 07:00 - 13:00 WIB (+138j)"
+        },
+        {
+          "step": 144,
+          "file": "data/aifs_single/6h_144.tif",
+          "img": "data/aifs_single/6h_144.png",
+          "label": "06 Jan 13:00 - 19:00 WIB (+144j)"
+        },
+        {
+          "step": 150,
+          "file": "data/aifs_single/6h_150.tif",
+          "img": "data/aifs_single/6h_150.png",
+          "label": "06 Jan 19:00 - 01:00 WIB (+150j)"
+        },
+        {
+          "step": 156,
+          "file": "data/aifs_single/6h_156.tif",
+          "img": "data/aifs_single/6h_156.png",
+          "label": "07 Jan 01:00 - 07:00 WIB (+156j)"
+        },
+        {
+          "step": 162,
+          "file": "data/aifs_single/6h_162.tif",
+          "img": "data/aifs_single/6h_162.png",
+          "label": "07 Jan 07:00 - 13:00 WIB (+162j)"
+        },
+        {
+          "step": 168,
+          "file": "data/aifs_single/6h_168.tif",
+          "img": "data/aifs_single/6h_168.png",
+          "label": "07 Jan 13:00 - 19:00 WIB (+168j)"
+        },
+        {
+          "step": 174,
+          "file": "data/aifs_single/6h_174.tif",
+          "img": "data/aifs_single/6h_174.png",
+          "label": "07 Jan 19:00 - 01:00 WIB (+174j)"
+        },
+        {
+          "step": 180,
+          "file": "data/aifs_single/6h_180.tif",
+          "img": "data/aifs_single/6h_180.png",
+          "label": "08 Jan 01:00 - 07:00 WIB (+180j)"
+        },
+        {
+          "step": 186,
+          "file": "data/aifs_single/6h_186.tif",
+          "img": "data/aifs_single/6h_186.png",
+          "label": "08 Jan 07:00 - 13:00 WIB (+186j)"
+        },
+        {
+          "step": 192,
+          "file": "data/aifs_single/6h_192.tif",
+          "img": "data/aifs_single/6h_192.png",
+          "label": "08 Jan 13:00 - 19:00 WIB (+192j)"
+        },
+        {
+          "step": 198,
+          "file": "data/aifs_single/6h_198.tif",
+          "img": "data/aifs_single/6h_198.png",
+          "label": "08 Jan 19:00 - 01:00 WIB (+198j)"
+        },
+        {
+          "step": 204,
+          "file": "data/aifs_single/6h_204.tif",
+          "img": "data/aifs_single/6h_204.png",
+          "label": "09 Jan 01:00 - 07:00 WIB (+204j)"
+        },
+        {
+          "step": 210,
+          "file": "data/aifs_single/6h_210.tif",
+          "img": "data/aifs_single/6h_210.png",
+          "label": "09 Jan 07:00 - 13:00 WIB (+210j)"
+        },
+        {
+          "step": 216,
+          "file": "data/aifs_single/6h_216.tif",
+          "img": "data/aifs_single/6h_216.png",
+          "label": "09 Jan 13:00 - 19:00 WIB (+216j)"
+        },
+        {
+          "step": 222,
+          "file": "data/aifs_single/6h_222.tif",
+          "img": "data/aifs_single/6h_222.png",
+          "label": "09 Jan 19:00 - 01:00 WIB (+222j)"
+        },
+        {
+          "step": 228,
+          "file": "data/aifs_single/6h_228.tif",
+          "img": "data/aifs_single/6h_228.png",
+          "label": "10 Jan 01:00 - 07:00 WIB (+228j)"
+        },
+        {
+          "step": 234,
+          "file": "data/aifs_single/6h_234.tif",
+          "img": "data/aifs_single/6h_234.png",
+          "label": "10 Jan 07:00 - 13:00 WIB (+234j)"
+        },
+        {
+          "step": 240,
+          "file": "data/aifs_single/6h_240.tif",
+          "img": "data/aifs_single/6h_240.png",
+          "label": "10 Jan 13:00 - 19:00 WIB (+240j)"
+        },
+        {
+          "step": 246,
+          "file": "data/aifs_single/6h_246.tif",
+          "img": "data/aifs_single/6h_246.png",
+          "label": "10 Jan 19:00 - 01:00 WIB (+246j)"
+        },
+        {
+          "step": 252,
+          "file": "data/aifs_single/6h_252.tif",
+          "img": "data/aifs_single/6h_252.png",
+          "label": "11 Jan 01:00 - 07:00 WIB (+252j)"
+        },
+        {
+          "step": 258,
+          "file": "data/aifs_single/6h_258.tif",
+          "img": "data/aifs_single/6h_258.png",
+          "label": "11 Jan 07:00 - 13:00 WIB (+258j)"
+        },
+        {
+          "step": 264,
+          "file": "data/aifs_single/6h_264.tif",
+          "img": "data/aifs_single/6h_264.png",
+          "label": "11 Jan 13:00 - 19:00 WIB (+264j)"
+        },
+        {
+          "step": 270,
+          "file": "data/aifs_single/6h_270.tif",
+          "img": "data/aifs_single/6h_270.png",
+          "label": "11 Jan 19:00 - 01:00 WIB (+270j)"
+        },
+        {
+          "step": 276,
+          "file": "data/aifs_single/6h_276.tif",
+          "img": "data/aifs_single/6h_276.png",
+          "label": "12 Jan 01:00 - 07:00 WIB (+276j)"
+        },
+        {
+          "step": 282,
+          "file": "data/aifs_single/6h_282.tif",
+          "img": "data/aifs_single/6h_282.png",
+          "label": "12 Jan 07:00 - 13:00 WIB (+282j)"
+        },
+        {
+          "step": 288,
+          "file": "data/aifs_single/6h_288.tif",
+          "img": "data/aifs_single/6h_288.png",
+          "label": "12 Jan 13:00 - 19:00 WIB (+288j)"
+        },
+        {
+          "step": 294,
+          "file": "data/aifs_single/6h_294.tif",
+          "img": "data/aifs_single/6h_294.png",
+          "label": "12 Jan 19:00 - 01:00 WIB (+294j)"
+        },
+        {
+          "step": 300,
+          "file": "data/aifs_single/6h_300.tif",
+          "img": "data/aifs_single/6h_300.png",
+          "label": "13 Jan 01:00 - 07:00 WIB (+300j)"
+        },
+        {
+          "step": 306,
+          "file": "data/aifs_single/6h_306.tif",
+          "img": "data/aifs_single/6h_306.png",
+          "label": "13 Jan 07:00 - 13:00 WIB (+306j)"
+        },
+        {
+          "step": 312,
+          "file": "data/aifs_single/6h_312.tif",
+          "img": "data/aifs_single/6h_312.png",
+          "label": "13 Jan 13:00 - 19:00 WIB (+312j)"
+        },
+        {
+          "step": 318,
+          "file": "data/aifs_single/6h_318.tif",
+          "img": "data/aifs_single/6h_318.png",
+          "label": "13 Jan 19:00 - 01:00 WIB (+318j)"
+        },
+        {
+          "step": 324,
+          "file": "data/aifs_single/6h_324.tif",
+          "img": "data/aifs_single/6h_324.png",
+          "label": "14 Jan 01:00 - 07:00 WIB (+324j)"
+        },
+        {
+          "step": 330,
+          "file": "data/aifs_single/6h_330.tif",
+          "img": "data/aifs_single/6h_330.png",
+          "label": "14 Jan 07:00 - 13:00 WIB (+330j)"
+        },
+        {
+          "step": 336,
+          "file": "data/aifs_single/6h_336.tif",
+          "img": "data/aifs_single/6h_336.png",
+          "label": "14 Jan 13:00 - 19:00 WIB (+336j)"
+        },
+        {
+          "step": 342,
+          "file": "data/aifs_single/6h_342.tif",
+          "img": "data/aifs_single/6h_342.png",
+          "label": "14 Jan 19:00 - 01:00 WIB (+342j)"
+        },
+        {
+          "step": 348,
+          "file": "data/aifs_single/6h_348.tif",
+          "img": "data/aifs_single/6h_348.png",
+          "label": "15 Jan 01:00 - 07:00 WIB (+348j)"
+        },
+        {
+          "step": 354,
+          "file": "data/aifs_single/6h_354.tif",
+          "img": "data/aifs_single/6h_354.png",
+          "label": "15 Jan 07:00 - 13:00 WIB (+354j)"
+        },
+        {
+          "step": 360,
+          "file": "data/aifs_single/6h_360.tif",
+          "img": "data/aifs_single/6h_360.png",
+          "label": "15 Jan 13:00 - 19:00 WIB (+360j)"
+        }
+      ],
+      "rain_24h": [
+        {
+          "step": 24,
+          "file": "data/aifs_single/24h_024.tif",
+          "img": "data/aifs_single/24h_024.png",
+          "label": "Hari ke-1: 31 Dec 19:00 - 01 Jan 19:00 WIB"
+        },
+        {
+          "step": 48,
+          "file": "data/aifs_single/24h_048.tif",
+          "img": "data/aifs_single/24h_048.png",
+          "label": "Hari ke-2: 01 Jan 19:00 - 02 Jan 19:00 WIB"
+        },
+        {
+          "step": 72,
+          "file": "data/aifs_single/24h_072.tif",
+          "img": "data/aifs_single/24h_072.png",
+          "label": "Hari ke-3: 02 Jan 19:00 - 03 Jan 19:00 WIB"
+        },
+        {
+          "step": 96,
+          "file": "data/aifs_single/24h_096.tif",
+          "img": "data/aifs_single/24h_096.png",
+          "label": "Hari ke-4: 03 Jan 19:00 - 04 Jan 19:00 WIB"
+        },
+        {
+          "step": 120,
+          "file": "data/aifs_single/24h_120.tif",
+          "img": "data/aifs_single/24h_120.png",
+          "label": "Hari ke-5: 04 Jan 19:00 - 05 Jan 19:00 WIB"
+        },
+        {
+          "step": 144,
+          "file": "data/aifs_single/24h_144.tif",
+          "img": "data/aifs_single/24h_144.png",
+          "label": "Hari ke-6: 05 Jan 19:00 - 06 Jan 19:00 WIB"
+        },
+        {
+          "step": 168,
+          "file": "data/aifs_single/24h_168.tif",
+          "img": "data/aifs_single/24h_168.png",
+          "label": "Hari ke-7: 06 Jan 19:00 - 07 Jan 19:00 WIB"
+        },
+        {
+          "step": 192,
+          "file": "data/aifs_single/24h_192.tif",
+          "img": "data/aifs_single/24h_192.png",
+          "label": "Hari ke-8: 07 Jan 19:00 - 08 Jan 19:00 WIB"
+        },
+        {
+          "step": 216,
+          "file": "data/aifs_single/24h_216.tif",
+          "img": "data/aifs_single/24h_216.png",
+          "label": "Hari ke-9: 08 Jan 19:00 - 09 Jan 19:00 WIB"
+        },
+        {
+          "step": 240,
+          "file": "data/aifs_single/24h_240.tif",
+          "img": "data/aifs_single/24h_240.png",
+          "label": "Hari ke-10: 09 Jan 19:00 - 10 Jan 19:00 WIB"
+        },
+        {
+          "step": 264,
+          "file": "data/aifs_single/24h_264.tif",
+          "img": "data/aifs_single/24h_264.png",
+          "label": "Hari ke-11: 10 Jan 19:00 - 11 Jan 19:00 WIB"
+        },
+        {
+          "step": 288,
+          "file": "data/aifs_single/24h_288.tif",
+          "img": "data/aifs_single/24h_288.png",
+          "label": "Hari ke-12: 11 Jan 19:00 - 12 Jan 19:00 WIB"
+        },
+        {
+          "step": 312,
+          "file": "data/aifs_single/24h_312.tif",
+          "img": "data/aifs_single/24h_312.png",
+          "label": "Hari ke-13: 12 Jan 19:00 - 13 Jan 19:00 WIB"
+        },
+        {
+          "step": 336,
+          "file": "data/aifs_single/24h_336.tif",
+          "img": "data/aifs_single/24h_336.png",
+          "label": "Hari ke-14: 13 Jan 19:00 - 14 Jan 19:00 WIB"
+        },
+        {
+          "step": 360,
+          "file": "data/aifs_single/24h_360.tif",
+          "img": "data/aifs_single/24h_360.png",
+          "label": "Hari ke-15: 14 Jan 19:00 - 15 Jan 19:00 WIB"
+        }
+      ]
+    },
+    "aifs_ens_cf": {
+      "label": "AIFS ENS Control (cf)",
+      "run_utc": "2026-12-31 12:00 UTC",
+      "run_wib": "31 Dec 2026 19:00 WIB",
+      "bounds": [
+        [
+          -23.0,
+          77.0
+        ],
+        [
+          30.0,
+          159.0
+        ]
+      ],
+      "rain_6h": [
+        {
+          "step": 6,
+          "file": "data/aifs_ens_cf/6h_006.tif",
+          "img": "data/aifs_ens_cf/6h_006.png",
+          "label": "31 Dec 19:00 - 01:00 WIB (+6j)"
+        },
+        {
+          "step": 12,
+          "file": "data/aifs_ens_cf/6h_012.tif",
+          "img": "data/aifs_ens_cf/6h_012.png",
+          "label": "01 Jan 01:00 - 07:00 WIB (+12j)"
+        },
+        {
+          "step": 18,
+          "file": "data/aifs_ens_cf/6h_018.tif",
+          "img": "data/aifs_ens_cf/6h_018.png",
+          "label": "01 Jan 07:00 - 13:00 WIB (+18j)"
+        },
+        {
+          "step": 24,
+          "file": "data/aifs_ens_cf/6h_024.tif",
+          "img": "data/aifs_ens_cf/6h_024.png",
+          "label": "01 Jan 13:00 - 19:00 WIB (+24j)"
+        },
+        {
+          "step": 30,
+          "file": "data/aifs_ens_cf/6h_030.tif",
+          "img": "data/aifs_ens_cf/6h_030.png",
+          "label": "01 Jan 19:00 - 01:00 WIB (+30j)"
+        },
+        {
+          "step": 36,
+          "file": "data/aifs_ens_cf/6h_036.tif",
+          "img": "data/aifs_ens_cf/6h_036.png",
+          "label": "02 Jan 01:00 - 07:00 WIB (+36j)"
+        },
+        {
+          "step": 42,
+          "file": "data/aifs_ens_cf/6h_042.tif",
+          "img": "data/aifs_ens_cf/6h_042.png",
+          "label": "02 Jan 07:00 - 13:00 WIB (+42j)"
+        },
+        {
+          "step": 48,
+          "file": "data/aifs_ens_cf/6h_048.tif",
+          "img": "data/aifs_ens_cf/6h_048.png",
+          "label": "02 Jan 13:00 - 19:00 WIB (+48j)"
+        },
+        {
+          "step": 54,
+          "file": "data/aifs_ens_cf/6h_054.tif",
+          "img": "data/aifs_ens_cf/6h_054.png",
+          "label": "02 Jan 19:00 - 01:00 WIB (+54j)"
+        },
+        {
+          "step": 60,
+          "file": "data/aifs_ens_cf/6h_060.tif",
+          "img": "data/aifs_ens_cf/6h_060.png",
+          "label": "03 Jan 01:00 - 07:00 WIB (+60j)"
+        },
+        {
+          "step": 66,
+          "file": "data/aifs_ens_cf/6h_066.tif",
+          "img": "data/aifs_ens_cf/6h_066.png",
+          "label": "03 Jan 07:00 - 13:00 WIB (+66j)"
+        },
+        {
+          "step": 72,
+          "file": "data/aifs_ens_cf/6h_072.tif",
+          "img": "data/aifs_ens_cf/6h_072.png",
+          "label": "03 Jan 13:00 - 19:00 WIB (+72j)"
+        },
+        {
+          "step": 78,
+          "file": "data/aifs_ens_cf/6h_078.tif",
+          "img": "data/aifs_ens_cf/6h_078.png",
+          "label": "03 Jan 19:00 - 01:00 WIB (+78j)"
+        },
+        {
+          "step": 84,
+          "file": "data/aifs_ens_cf/6h_084.tif",
+          "img": "data/aifs_ens_cf/6h_084.png",
+          "label": "04 Jan 01:00 - 07:00 WIB (+84j)"
+        },
+        {
+          "step": 90,
+          "file": "data/aifs_ens_cf/6h_090.tif",
+          "img": "data/aifs_ens_cf/6h_090.png",
+          "label": "04 Jan 07:00 - 13:00 WIB (+90j)"
+        },
+        {
+          "step": 96,
+          "file": "data/aifs_ens_cf/6h_096.tif",
+          "img": "data/aifs_ens_cf/6h_096.png",
+          "label": "04 Jan 13:00 - 19:00 WIB (+96j)"
+        },
+        {
+          "step": 102,
+          "file": "data/aifs_ens_cf/6h_102.tif",
+          "img": "data/aifs_ens_cf/6h_102.png",
+          "label": "04 Jan 19:00 - 01:00 WIB (+102j)"
+        },
+        {
+          "step": 108,
+          "file": "data/aifs_ens_cf/6h_108.tif",
+          "img": "data/aifs_ens_cf/6h_108.png",
+          "label": "05 Jan 01:00 - 07:00 WIB (+108j)"
+        },
+        {
+          "step": 114,
+          "file": "data/aifs_ens_cf/6h_114.tif",
+          "img": "data/aifs_ens_cf/6h_114.png",
+          "label": "05 Jan 07:00 - 13:00 WIB (+114j)"
+        },
+        {
+          "step": 120,
+          "file": "data/aifs_ens_cf/6h_120.tif",
+          "img": "data/aifs_ens_cf/6h_120.png",
+          "label": "05 Jan 13:00 - 19:00 WIB (+120j)"
+        },
+        {
+          "step": 126,
+          "file": "data/aifs_ens_cf/6h_126.tif",
+          "img": "data/aifs_ens_cf/6h_126.png",
+          "label": "05 Jan 19:00 - 01:00 WIB (+126j)"
+        },
+        {
+          "step": 132,
+          "file": "data/aifs_ens_cf/6h_132.tif",
+          "img": "data/aifs_ens_cf/6h_132.png",
+          "label": "06 Jan 01:00 - 07:00 WIB (+132j)"
+        },
+        {
+          "step": 138,
+          "file": "data/aifs_ens_cf/6h_138.tif",
+          "img": "data/aifs_ens_cf/6h_138.png",
+          "label": "06 Jan 07:00 - 13:00 WIB (+138j)"
+        },
+        {
+          "step": 144,
+          "file": "data/aifs_ens_cf/6h_144.tif",
+          "img": "data/aifs_ens_cf/6h_144.png",
+          "label": "06 Jan 13:00 - 19:00 WIB (+144j)"
+        },
+        {
+          "step": 150,
+          "file": "data/aifs_ens_cf/6h_150.tif",
+          "img": "data/aifs_ens_cf/6h_150.png",
+          "label": "06 Jan 19:00 - 01:00 WIB (+150j)"
+        },
+        {
+          "step": 156,
+          "file": "data/aifs_ens_cf/6h_156.tif",
+          "img": "data/aifs_ens_cf/6h_156.png",
+          "label": "07 Jan 01:00 - 07:00 WIB (+156j)"
+        },
+        {
+          "step": 162,
+          "file": "data/aifs_ens_cf/6h_162.tif",
+          "img": "data/aifs_ens_cf/6h_162.png",
+          "label": "07 Jan 07:00 - 13:00 WIB (+162j)"
+        },
+        {
+          "step": 168,
+          "file": "data/aifs_ens_cf/6h_168.tif",
+          "img": "data/aifs_ens_cf/6h_168.png",
+          "label": "07 Jan 13:00 - 19:00 WIB (+168j)"
+        },
+        {
+          "step": 174,
+          "file": "data/aifs_ens_cf/6h_174.tif",
+          "img": "data/aifs_ens_cf/6h_174.png",
+          "label": "07 Jan 19:00 - 01:00 WIB (+174j)"
+        },
+        {
+          "step": 180,
+          "file": "data/aifs_ens_cf/6h_180.tif",
+          "img": "data/aifs_ens_cf/6h_180.png",
+          "label": "08 Jan 01:00 - 07:00 WIB (+180j)"
+        },
+        {
+          "step": 186,
+          "file": "data/aifs_ens_cf/6h_186.tif",
+          "img": "data/aifs_ens_cf/6h_186.png",
+          "label": "08 Jan 07:00 - 13:00 WIB (+186j)"
+        },
+        {
+          "step": 192,
+          "file": "data/aifs_ens_cf/6h_192.tif",
+          "img": "data/aifs_ens_cf/6h_192.png",
+          "label": "08 Jan 13:00 - 19:00 WIB (+192j)"
+        },
+        {
+          "step": 198,
+          "file": "data/aifs_ens_cf/6h_198.tif",
+          "img": "data/aifs_ens_cf/6h_198.png",
+          "label": "08 Jan 19:00 - 01:00 WIB (+198j)"
+        },
+        {
+          "step": 204,
+          "file": "data/aifs_ens_cf/6h_204.tif",
+          "img": "data/aifs_ens_cf/6h_204.png",
+          "label": "09 Jan 01:00 - 07:00 WIB (+204j)"
+        },
+        {
+          "step": 210,
+          "file": "data/aifs_ens_cf/6h_210.tif",
+          "img": "data/aifs_ens_cf/6h_210.png",
+          "label": "09 Jan 07:00 - 13:00 WIB (+210j)"
+        },
+        {
+          "step": 216,
+          "file": "data/aifs_ens_cf/6h_216.tif",
+          "img": "data/aifs_ens_cf/6h_216.png",
+          "label": "09 Jan 13:00 - 19:00 WIB (+216j)"
+        },
+        {
+          "step": 222,
+          "file": "data/aifs_ens_cf/6h_222.tif",
+          "img": "data/aifs_ens_cf/6h_222.png",
+          "label": "09 Jan 19:00 - 01:00 WIB (+222j)"
+        },
+        {
+          "step": 228,
+          "file": "data/aifs_ens_cf/6h_228.tif",
+          "img": "data/aifs_ens_cf/6h_228.png",
+          "label": "10 Jan 01:00 - 07:00 WIB (+228j)"
+        },
+        {
+          "step": 234,
+          "file": "data/aifs_ens_cf/6h_234.tif",
+          "img": "data/aifs_ens_cf/6h_234.png",
+          "label": "10 Jan 07:00 - 13:00 WIB (+234j)"
+        },
+        {
+          "step": 240,
+          "file": "data/aifs_ens_cf/6h_240.tif",
+          "img": "data/aifs_ens_cf/6h_240.png",
+          "label": "10 Jan 13:00 - 19:00 WIB (+240j)"
+        },
+        {
+          "step": 246,
+          "file": "data/aifs_ens_cf/6h_246.tif",
+          "img": "data/aifs_ens_cf/6h_246.png",
+          "label": "10 Jan 19:00 - 01:00 WIB (+246j)"
+        },
+        {
+          "step": 252,
+          "file": "data/aifs_ens_cf/6h_252.tif",
+          "img": "data/aifs_ens_cf/6h_252.png",
+          "label": "11 Jan 01:00 - 07:00 WIB (+252j)"
+        },
+        {
+          "step": 258,
+          "file": "data/aifs_ens_cf/6h_258.tif",
+          "img": "data/aifs_ens_cf/6h_258.png",
+          "label": "11 Jan 07:00 - 13:00 WIB (+258j)"
+        },
+        {
+          "step": 264,
+          "file": "data/aifs_ens_cf/6h_264.tif",
+          "img": "data/aifs_ens_cf/6h_264.png",
+          "label": "11 Jan 13:00 - 19:00 WIB (+264j)"
+        },
+        {
+          "step": 270,
+          "file": "data/aifs_ens_cf/6h_270.tif",
+          "img": "data/aifs_ens_cf/6h_270.png",
+          "label": "11 Jan 19:00 - 01:00 WIB (+270j)"
+        },
+        {
+          "step": 276,
+          "file": "data/aifs_ens_cf/6h_276.tif",
+          "img": "data/aifs_ens_cf/6h_276.png",
+          "label": "12 Jan 01:00 - 07:00 WIB (+276j)"
+        },
+        {
+          "step": 282,
+          "file": "data/aifs_ens_cf/6h_282.tif",
+          "img": "data/aifs_ens_cf/6h_282.png",
+          "label": "12 Jan 07:00 - 13:00 WIB (+282j)"
+        },
+        {
+          "step": 288,
+          "file": "data/aifs_ens_cf/6h_288.tif",
+          "img": "data/aifs_ens_cf/6h_288.png",
+          "label": "12 Jan 13:00 - 19:00 WIB (+288j)"
+        },
+        {
+          "step": 294,
+          "file": "data/aifs_ens_cf/6h_294.tif",
+          "img": "data/aifs_ens_cf/6h_294.png",
+          "label": "12 Jan 19:00 - 01:00 WIB (+294j)"
+        },
+        {
+          "step": 300,
+          "file": "data/aifs_ens_cf/6h_300.tif",
+          "img": "data/aifs_ens_cf/6h_300.png",
+          "label": "13 Jan 01:00 - 07:00 WIB (+300j)"
+        },
+        {
+          "step": 306,
+          "file": "data/aifs_ens_cf/6h_306.tif",
+          "img": "data/aifs_ens_cf/6h_306.png",
+          "label": "13 Jan 07:00 - 13:00 WIB (+306j)"
+        },
+        {
+          "step": 312,
+          "file": "data/aifs_ens_cf/6h_312.tif",
+          "img": "data/aifs_ens_cf/6h_312.png",
+          "label": "13 Jan 13:00 - 19:00 WIB (+312j)"
+        },
+        {
+          "step": 318,
+          "file": "data/aifs_ens_cf/6h_318.tif",
+          "img": "data/aifs_ens_cf/6h_318.png",
+          "label": "13 Jan 19:00 - 01:00 WIB (+318j)"
+        },
+        {
+          "step": 324,
+          "file": "data/aifs_ens_cf/6h_324.tif",
+          "img": "data/aifs_ens_cf/6h_324.png",
+          "label": "14 Jan 01:00 - 07:00 WIB (+324j)"
+        },
+        {
+          "step": 330,
+          "file": "data/aifs_ens_cf/6h_330.tif",
+          "img": "data/aifs_ens_cf/6h_330.png",
+          "label": "14 Jan 07:00 - 13:00 WIB (+330j)"
+        },
+        {
+          "step": 336,
+          "file": "data/aifs_ens_cf/6h_336.tif",
+          "img": "data/aifs_ens_cf/6h_336.png",
+          "label": "14 Jan 13:00 - 19:00 WIB (+336j)"
+        },
+        {
+          "step": 342,
+          "file": "data/aifs_ens_cf/6h_342.tif",
+          "img": "data/aifs_ens_cf/6h_342.png",
+          "label": "14 Jan 19:00 - 01:00 WIB (+342j)"
+        },
+        {
+          "step": 348,
+          "file": "data/aifs_ens_cf/6h_348.tif",
+          "img": "data/aifs_ens_cf/6h_348.png",
+          "label": "15 Jan 01:00 - 07:00 WIB (+348j)"
+        },
+        {
+          "step": 354,
+          "file": "data/aifs_ens_cf/6h_354.tif",
+          "img": "data/aifs_ens_cf/6h_354.png",
+          "label": "15 Jan 07:00 - 13:00 WIB (+354j)"
+        },
+        {
+          "step": 360,
+          "file": "data/aifs_ens_cf/6h_360.tif",
+          "img": "data/aifs_ens_cf/6h_360.png",
+          "label": "15 Jan 13:00 - 19:00 WIB (+360j)"
+        }
+      ],
+      "rain_24h": [
+        {
+          "step": 24,
+          "file": "data/aifs_ens_cf/24h_024.tif",
+          "img": "data/aifs_ens_cf/24h_024.png",
+          "label": "Hari ke-1: 31 Dec 19:00 - 01 Jan 19:00 WIB"
+        },
+        {
+          "step": 48,
+          "file": "data/aifs_ens_cf/24h_048.tif",
+          "img": "data/aifs_ens_cf/24h_048.png",
+          "label": "Hari ke-2: 01 Jan 19:00 - 02 Jan 19:00 WIB"
+        },
+        {
+          "step": 72,
+          "file": "data/aifs_ens_cf/24h_072.tif",
+          "img": "data/aifs_ens_cf/24h_072.png",
+          "label": "Hari ke-3: 02 Jan 19:00 - 03 Jan 19:00 WIB"
+        },
+        {
+          "step": 96,
+          "file": "data/aifs_ens_cf/24h_096.tif",
+          "img": "data/aifs_ens_cf/24h_096.png",
+          "label": "Hari ke-4: 03 Jan 19:00 - 04 Jan 19:00 WIB"
+        },
+        {
+          "step": 120,
+          "file": "data/aifs_ens_cf/24h_120.tif",
+          "img": "data/aifs_ens_cf/24h_120.png",
+          "label": "Hari ke-5: 04 Jan 19:00 - 05 Jan 19:00 WIB"
+        },
+        {
+          "step": 144,
+          "file": "data/aifs_ens_cf/24h_144.tif",
+          "img": "data/aifs_ens_cf/24h_144.png",
+          "label": "Hari ke-6: 05 Jan 19:00 - 06 Jan 19:00 WIB"
+        },
+        {
+          "step": 168,
+          "file": "data/aifs_ens_cf/24h_168.tif",
+          "img": "data/aifs_ens_cf/24h_168.png",
+          "label": "Hari ke-7: 06 Jan 19:00 - 07 Jan 19:00 WIB"
+        },
+        {
+          "step": 192,
+          "file": "data/aifs_ens_cf/24h_192.tif",
+          "img": "data/aifs_ens_cf/24h_192.png",
+          "label": "Hari ke-8: 07 Jan 19:00 - 08 Jan 19:00 WIB"
+        },
+        {
+          "step": 216,
+          "file": "data/aifs_ens_cf/24h_216.tif",
+          "img": "data/aifs_ens_cf/24h_216.png",
+          "label": "Hari ke-9: 08 Jan 19:00 - 09 Jan 19:00 WIB"
+        },
+        {
+          "step": 240,
+          "file": "data/aifs_ens_cf/24h_240.tif",
+          "img": "data/aifs_ens_cf/24h_240.png",
+          "label": "Hari ke-10: 09 Jan 19:00 - 10 Jan 19:00 WIB"
+        },
+        {
+          "step": 264,
+          "file": "data/aifs_ens_cf/24h_264.tif",
+          "img": "data/aifs_ens_cf/24h_264.png",
+          "label": "Hari ke-11: 10 Jan 19:00 - 11 Jan 19:00 WIB"
+        },
+        {
+          "step": 288,
+          "file": "data/aifs_ens_cf/24h_288.tif",
+          "img": "data/aifs_ens_cf/24h_288.png",
+          "label": "Hari ke-12: 11 Jan 19:00 - 12 Jan 19:00 WIB"
+        },
+        {
+          "step": 312,
+          "file": "data/aifs_ens_cf/24h_312.tif",
+          "img": "data/aifs_ens_cf/24h_312.png",
+          "label": "Hari ke-13: 12 Jan 19:00 - 13 Jan 19:00 WIB"
+        },
+        {
+          "step": 336,
+          "file": "data/aifs_ens_cf/24h_336.tif",
+          "img": "data/aifs_ens_cf/24h_336.png",
+          "label": "Hari ke-14: 13 Jan 19:00 - 14 Jan 19:00 WIB"
+        },
+        {
+          "step": 360,
+          "file": "data/aifs_ens_cf/24h_360.tif",
+          "img": "data/aifs_ens_cf/24h_360.png",
+          "label": "Hari ke-15: 14 Jan 19:00 - 15 Jan 19:00 WIB"
+        }
+      ]
+    },
+    "ifs_hres": {
+      "label": "IFS HRES (0.1\u00b0)",
+      "run_utc": "2026-12-31 12:00 UTC",
+      "run_wib": "31 Dec 2026 19:00 WIB",
+      "bounds": [
+        [
+          -23.0,
+          77.0
+        ],
+        [
+          30.0,
+          159.0
+        ]
+      ],
+      "rain_6h": [
+        {
+          "step": 6,
+          "file": "data/ifs_hres/6h_006.tif",
+          "img": "data/ifs_hres/6h_006.png",
+          "label": "31 Dec 19:00 - 01:00 WIB (+6j)"
+        },
+        {
+          "step": 12,
+          "file": "data/ifs_hres/6h_012.tif",
+          "img": "data/ifs_hres/6h_012.png",
+          "label": "01 Jan 01:00 - 07:00 WIB (+12j)"
+        },
+        {
+          "step": 18,
+          "file": "data/ifs_hres/6h_018.tif",
+          "img": "data/ifs_hres/6h_018.png",
+          "label": "01 Jan 07:00 - 13:00 WIB (+18j)"
+        },
+        {
+          "step": 24,
+          "file": "data/ifs_hres/6h_024.tif",
+          "img": "data/ifs_hres/6h_024.png",
+          "label": "01 Jan 13:00 - 19:00 WIB (+24j)"
+        },
+        {
+          "step": 30,
+          "file": "data/ifs_hres/6h_030.tif",
+          "img": "data/ifs_hres/6h_030.png",
+          "label": "01 Jan 19:00 - 01:00 WIB (+30j)"
+        },
+        {
+          "step": 36,
+          "file": "data/ifs_hres/6h_036.tif",
+          "img": "data/ifs_hres/6h_036.png",
+          "label": "02 Jan 01:00 - 07:00 WIB (+36j)"
+        },
+        {
+          "step": 42,
+          "file": "data/ifs_hres/6h_042.tif",
+          "img": "data/ifs_hres/6h_042.png",
+          "label": "02 Jan 07:00 - 13:00 WIB (+42j)"
+        },
+        {
+          "step": 48,
+          "file": "data/ifs_hres/6h_048.tif",
+          "img": "data/ifs_hres/6h_048.png",
+          "label": "02 Jan 13:00 - 19:00 WIB (+48j)"
+        },
+        {
+          "step": 54,
+          "file": "data/ifs_hres/6h_054.tif",
+          "img": "data/ifs_hres/6h_054.png",
+          "label": "02 Jan 19:00 - 01:00 WIB (+54j)"
+        },
+        {
+          "step": 60,
+          "file": "data/ifs_hres/6h_060.tif",
+          "img": "data/ifs_hres/6h_060.png",
+          "label": "03 Jan 01:00 - 07:00 WIB (+60j)"
+        },
+        {
+          "step": 66,
+          "file": "data/ifs_hres/6h_066.tif",
+          "img": "data/ifs_hres/6h_066.png",
+          "label": "03 Jan 07:00 - 13:00 WIB (+66j)"
+        },
+        {
+          "step": 72,
+          "file": "data/ifs_hres/6h_072.tif",
+          "img": "data/ifs_hres/6h_072.png",
+          "label": "03 Jan 13:00 - 19:00 WIB (+72j)"
+        },
+        {
+          "step": 78,
+          "file": "data/ifs_hres/6h_078.tif",
+          "img": "data/ifs_hres/6h_078.png",
+          "label": "03 Jan 19:00 - 01:00 WIB (+78j)"
+        },
+        {
+          "step": 84,
+          "file": "data/ifs_hres/6h_084.tif",
+          "img": "data/ifs_hres/6h_084.png",
+          "label": "04 Jan 01:00 - 07:00 WIB (+84j)"
+        },
+        {
+          "step": 90,
+          "file": "data/ifs_hres/6h_090.tif",
+          "img": "data/ifs_hres/6h_090.png",
+          "label": "04 Jan 07:00 - 13:00 WIB (+90j)"
+        },
+        {
+          "step": 96,
+          "file": "data/ifs_hres/6h_096.tif",
+          "img": "data/ifs_hres/6h_096.png",
+          "label": "04 Jan 13:00 - 19:00 WIB (+96j)"
+        },
+        {
+          "step": 102,
+          "file": "data/ifs_hres/6h_102.tif",
+          "img": "data/ifs_hres/6h_102.png",
+          "label": "04 Jan 19:00 - 01:00 WIB (+102j)"
+        },
+        {
+          "step": 108,
+          "file": "data/ifs_hres/6h_108.tif",
+          "img": "data/ifs_hres/6h_108.png",
+          "label": "05 Jan 01:00 - 07:00 WIB (+108j)"
+        },
+        {
+          "step": 114,
+          "file": "data/ifs_hres/6h_114.tif",
+          "img": "data/ifs_hres/6h_114.png",
+          "label": "05 Jan 07:00 - 13:00 WIB (+114j)"
+        },
+        {
+          "step": 120,
+          "file": "data/ifs_hres/6h_120.tif",
+          "img": "data/ifs_hres/6h_120.png",
+          "label": "05 Jan 13:00 - 19:00 WIB (+120j)"
+        },
+        {
+          "step": 126,
+          "file": "data/ifs_hres/6h_126.tif",
+          "img": "data/ifs_hres/6h_126.png",
+          "label": "05 Jan 19:00 - 01:00 WIB (+126j)"
+        },
+        {
+          "step": 132,
+          "file": "data/ifs_hres/6h_132.tif",
+          "img": "data/ifs_hres/6h_132.png",
+          "label": "06 Jan 01:00 - 07:00 WIB (+132j)"
+        },
+        {
+          "step": 138,
+          "file": "data/ifs_hres/6h_138.tif",
+          "img": "data/ifs_hres/6h_138.png",
+          "label": "06 Jan 07:00 - 13:00 WIB (+138j)"
+        },
+        {
+          "step": 144,
+          "file": "data/ifs_hres/6h_144.tif",
+          "img": "data/ifs_hres/6h_144.png",
+          "label": "06 Jan 13:00 - 19:00 WIB (+144j)"
+        },
+        {
+          "step": 150,
+          "file": "data/ifs_hres/6h_150.tif",
+          "img": "data/ifs_hres/6h_150.png",
+          "label": "06 Jan 19:00 - 01:00 WIB (+150j)"
+        },
+        {
+          "step": 156,
+          "file": "data/ifs_hres/6h_156.tif",
+          "img": "data/ifs_hres/6h_156.png",
+          "label": "07 Jan 01:00 - 07:00 WIB (+156j)"
+        },
+        {
+          "step": 162,
+          "file": "data/ifs_hres/6h_162.tif",
+          "img": "data/ifs_hres/6h_162.png",
+          "label": "07 Jan 07:00 - 13:00 WIB (+162j)"
+        },
+        {
+          "step": 168,
+          "file": "data/ifs_hres/6h_168.tif",
+          "img": "data/ifs_hres/6h_168.png",
+          "label": "07 Jan 13:00 - 19:00 WIB (+168j)"
+        },
+        {
+          "step": 174,
+          "file": "data/ifs_hres/6h_174.tif",
+          "img": "data/ifs_hres/6h_174.png",
+          "label": "07 Jan 19:00 - 01:00 WIB (+174j)"
+        },
+        {
+          "step": 180,
+          "file": "data/ifs_hres/6h_180.tif",
+          "img": "data/ifs_hres/6h_180.png",
+          "label": "08 Jan 01:00 - 07:00 WIB (+180j)"
+        },
+        {
+          "step": 186,
+          "file": "data/ifs_hres/6h_186.tif",
+          "img": "data/ifs_hres/6h_186.png",
+          "label": "08 Jan 07:00 - 13:00 WIB (+186j)"
+        },
+        {
+          "step": 192,
+          "file": "data/ifs_hres/6h_192.tif",
+          "img": "data/ifs_hres/6h_192.png",
+          "label": "08 Jan 13:00 - 19:00 WIB (+192j)"
+        },
+        {
+          "step": 198,
+          "file": "data/ifs_hres/6h_198.tif",
+          "img": "data/ifs_hres/6h_198.png",
+          "label": "08 Jan 19:00 - 01:00 WIB (+198j)"
+        },
+        {
+          "step": 204,
+          "file": "data/ifs_hres/6h_204.tif",
+          "img": "data/ifs_hres/6h_204.png",
+          "label": "09 Jan 01:00 - 07:00 WIB (+204j)"
+        },
+        {
+          "step": 210,
+          "file": "data/ifs_hres/6h_210.tif",
+          "img": "data/ifs_hres/6h_210.png",
+          "label": "09 Jan 07:00 - 13:00 WIB (+210j)"
+        },
+        {
+          "step": 216,
+          "file": "data/ifs_hres/6h_216.tif",
+          "img": "data/ifs_hres/6h_216.png",
+          "label": "09 Jan 13:00 - 19:00 WIB (+216j)"
+        },
+        {
+          "step": 222,
+          "file": "data/ifs_hres/6h_222.tif",
+          "img": "data/ifs_hres/6h_222.png",
+          "label": "09 Jan 19:00 - 01:00 WIB (+222j)"
+        },
+        {
+          "step": 228,
+          "file": "data/ifs_hres/6h_228.tif",
+          "img": "data/ifs_hres/6h_228.png",
+          "label": "10 Jan 01:00 - 07:00 WIB (+228j)"
+        },
+        {
+          "step": 234,
+          "file": "data/ifs_hres/6h_234.tif",
+          "img": "data/ifs_hres/6h_234.png",
+          "label": "10 Jan 07:00 - 13:00 WIB (+234j)"
+        },
+        {
+          "step": 240,
+          "file": "data/ifs_hres/6h_240.tif",
+          "img": "data/ifs_hres/6h_240.png",
+          "label": "10 Jan 13:00 - 19:00 WIB (+240j)"
+        }
+      ],
+      "rain_24h": [
+        {
+          "step": 24,
+          "file": "data/ifs_hres/24h_024.tif",
+          "img": "data/ifs_hres/24h_024.png",
+          "label": "Hari ke-1: 31 Dec 19:00 - 01 Jan 19:00 WIB"
+        },
+        {
+          "step": 48,
+          "file": "data/ifs_hres/24h_048.tif",
+          "img": "data/ifs_hres/24h_048.png",
+          "label": "Hari ke-2: 01 Jan 19:00 - 02 Jan 19:00 WIB"
+        },
+        {
+          "step": 72,
+          "file": "data/ifs_hres/24h_072.tif",
+          "img": "data/ifs_hres/24h_072.png",
+          "label": "Hari ke-3: 02 Jan 19:00 - 03 Jan 19:00 WIB"
+        },
+        {
+          "step": 96,
+          "file": "data/ifs_hres/24h_096.tif",
+          "img": "data/ifs_hres/24h_096.png",
+          "label": "Hari ke-4: 03 Jan 19:00 - 04 Jan 19:00 WIB"
+        },
+        {
+          "step": 120,
+          "file": "data/ifs_hres/24h_120.tif",
+          "img": "data/ifs_hres/24h_120.png",
+          "label": "Hari ke-5: 04 Jan 19:00 - 05 Jan 19:00 WIB"
+        },
+        {
+          "step": 144,
+          "file": "data/ifs_hres/24h_144.tif",
+          "img": "data/ifs_hres/24h_144.png",
+          "label": "Hari ke-6: 05 Jan 19:00 - 06 Jan 19:00 WIB"
+        },
+        {
+          "step": 168,
+          "file": "data/ifs_hres/24h_168.tif",
+          "img": "data/ifs_hres/24h_168.png",
+          "label": "Hari ke-7: 06 Jan 19:00 - 07 Jan 19:00 WIB"
+        },
+        {
+          "step": 192,
+          "file": "data/ifs_hres/24h_192.tif",
+          "img": "data/ifs_hres/24h_192.png",
+          "label": "Hari ke-8: 07 Jan 19:00 - 08 Jan 19:00 WIB"
+        },
+        {
+          "step": 216,
+          "file": "data/ifs_hres/24h_216.tif",
+          "img": "data/ifs_hres/24h_216.png",
+          "label": "Hari ke-9: 08 Jan 19:00 - 09 Jan 19:00 WIB"
+        },
+        {
+          "step": 240,
+          "file": "data/ifs_hres/24h_240.tif",
+          "img": "data/ifs_hres/24h_240.png",
+          "label": "Hari ke-10: 09 Jan 19:00 - 10 Jan 19:00 WIB"
+        }
+      ]
+    }
+  }
+}
