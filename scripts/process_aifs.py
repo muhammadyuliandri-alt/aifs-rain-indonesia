@@ -12,14 +12,15 @@ from ecmwf.opendata import Client
 # KONFIGURASI
 # ---------------------------------------------------------
 OUTPUT_DIR = "docs/data"
+META_PATH = os.path.join(OUTPUT_DIR, "metadata.json")
 GRIB_FILE = "aifs_tp.grib2"
+CHECK_FILE = "aifs_check.grib2"
 
 # Batas wilayah Indonesia (Lat: 6°N s/d 11°S, Lon: 95°E s/d 141°E)
 LAT_NORTH, LAT_SOUTH = 6.0, -11.0
 LON_WEST, LON_EAST = 95.0, 141.0
 
-# Rentang forecast: 0 s/d 120 jam (5 hari, kelipatan 6 jam).
-# Bisa dinaikkan hingga 360 untuk 15 hari penuh.
+# Rentang forecast maksimal ECMWF AIFS (360 jam = 15 hari)
 MAX_STEP = 360
 STEPS = list(range(0, MAX_STEP + 1, 6))
 
@@ -59,15 +60,55 @@ def save_geotiff(data, lons, lats, filepath):
         dst.write(data, 1)
 
 
+def get_existing_run_utc():
+    """Membaca run_utc terakhir dari metadata.json jika sudah ada."""
+    if not os.path.exists(META_PATH):
+        return None
+    try:
+        with open(META_PATH, "r") as f:
+            meta = json.load(f)
+            return meta.get("run_utc")
+    except Exception:
+        return None
+
+
+def cleanup_temp():
+    for f in [GRIB_FILE, CHECK_FILE]:
+        if os.path.exists(f):
+            os.remove(f)
+    for idx_file in glob.glob("*.idx"):
+        os.remove(idx_file)
+
+
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-
-    # Hapus file .tif lama agar repository tidak membengkak
-    for old_file in glob.glob(os.path.join(OUTPUT_DIR, "*.tif")):
-        os.remove(old_file)
-
-    print("1. Mengunduh data ECMWF AIFS (aifs-single, param=tp)...")
     client = Client(source="azure", model="aifs-single")
+
+    # 1. Cek run terbaru dulu (hanya download step 0)
+    print("1. Mengecek waktu run model terbaru di Azure...")
+    client.retrieve(
+        type="fc",
+        step=[0],
+        param="tp",
+        target=CHECK_FILE,
+    )
+    ds_check = xr.open_dataset(CHECK_FILE, engine="cfgrib")
+    run_dt_utc = datetime.fromtimestamp(
+        np.datetime64(ds_check["tp"].time.values, "s").astype(int), tz=timezone.utc
+    )
+    ds_check.close()
+    latest_run_utc = run_dt_utc.strftime("%Y-%m-%d %H:%M UTC")
+
+    existing_run_utc = get_existing_run_utc()
+    if existing_run_utc == latest_run_utc:
+        print(f"SKIP: Data untuk run {latest_run_utc} sudah ada di docs/data/.")
+        cleanup_temp()
+        return
+
+    print(f"Run baru ditemukan: {latest_run_utc} (sebelumnya: {existing_run_utc})")
+
+    # 2. Download seluruh step hanya jika ada run baru
+    print("2. Mengunduh seluruh data ECMWF AIFS (aifs-single, param=tp)...")
     client.retrieve(
         type="fc",
         step=STEPS,
@@ -75,27 +116,23 @@ def main():
         target=GRIB_FILE,
     )
 
-    print("2. Membaca dan memotong wilayah Indonesia...")
+    # Hapus file .tif lama
+    for old_file in glob.glob(os.path.join(OUTPUT_DIR, "*.tif")):
+        os.remove(old_file)
+
+    print("3. Membaca dan memotong wilayah Indonesia...")
     ds = xr.open_dataset(GRIB_FILE, engine="cfgrib")
     tp = ds["tp"]
 
-    # Normalisasi longitude jika formatnya 0..360
     if tp.longitude.max() > 180:
         tp = tp.assign_coords(longitude=(((tp.longitude + 180) % 360) - 180)).sortby("longitude")
 
-    # Slicing wilayah Indonesia
     if tp.latitude[0] > tp.latitude[-1]:
         tp = tp.sel(latitude=slice(LAT_NORTH, LAT_SOUTH), longitude=slice(LON_WEST, LON_EAST))
     else:
         tp = tp.sel(latitude=slice(LAT_SOUTH, LAT_NORTH), longitude=slice(LON_WEST, LON_EAST))
 
-    # Waktu inisialisasi model (UTC & WIB)
-    run_time_np = tp.time.values
-    run_dt_utc = datetime.fromtimestamp(
-        np.datetime64(run_time_np, "s").astype(int), tz=timezone.utc
-    )
     run_dt_wib = run_dt_utc.astimezone(WIB)
-
     lons = tp.longitude.values
     lats = tp.latitude.values
     steps_hr = (tp.step.values / np.timedelta64(1, "h")).astype(int)
@@ -103,13 +140,13 @@ def main():
 
     metadata = {
         "model": "ECMWF AIFS (aifs-single)",
-        "run_utc": run_dt_utc.strftime("%Y-%m-%d %H:%M UTC"),
+        "run_utc": latest_run_utc,
         "run_wib": run_dt_wib.strftime("%d %b %Y %H:%M WIB"),
         "rain_6h": [],
         "rain_24h": [],
     }
 
-    print("3. Menyimpan GeoTIFF curah hujan 6 jaman...")
+    print("4. Menyimpan GeoTIFF curah hujan 6 jaman...")
     for s in sorted(tp_by_step.keys()):
         if s == 0 or (s - 6) not in tp_by_step:
             continue
@@ -125,7 +162,7 @@ def main():
             "label": f"{start_wib.strftime('%d %b %H:%M')} - {end_wib.strftime('%H:%M WIB')} (+{s}j)",
         })
 
-    print("4. Menyimpan GeoTIFF curah hujan harian (24 jaman)...")
+    print("5. Menyimpan GeoTIFF curah hujan harian (24 jaman)...")
     for s in sorted(tp_by_step.keys()):
         if s < 24 or s % 24 != 0 or (s - 24) not in tp_by_step:
             continue
@@ -141,16 +178,11 @@ def main():
             "label": f"Hari ke-{s // 24}: {start_wib.strftime('%d %b %H:%M')} - {end_wib.strftime('%d %b %H:%M WIB')}",
         })
 
-    with open(os.path.join(OUTPUT_DIR, "metadata.json"), "w") as f:
+    with open(META_PATH, "w") as f:
         json.dump(metadata, f, indent=2)
 
-    # Bersihkan file GRIB2 & index sementara
-    if os.path.exists(GRIB_FILE):
-        os.remove(GRIB_FILE)
-    for idx_file in glob.glob("*.idx"):
-        os.remove(idx_file)
-
-    print("Selesai! Semua GeoTIFF & metadata.json tersimpan di docs/data/")
+    cleanup_temp()
+    print(f"Selesai! Run {latest_run_utc} tersimpan di {OUTPUT_DIR}/")
 
 
 if __name__ == "__main__":
