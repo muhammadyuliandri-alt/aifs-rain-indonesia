@@ -24,15 +24,13 @@ LON_WEST, LON_EAST = 95.0, 141.0
 MAX_STEP = 360
 STEPS = list(range(0, MAX_STEP + 1, 6))
 
-WIB = timezone(timedelta(hours=7))
-
 
 def save_geotiff(data, lons, lats, filepath):
-    """Simpan array 2D sebagai GeoTIFF EPSG:4326 (baris pertama = Utara)."""
+    """Simpan array 2D sebagai GeoTIFF EPSG:4326."""
     if lats[0] < lats[-1]:
         data = np.flipud(data)
 
-    data = data.astype("float32")
+    data = np.clip(data, 0, None).astype("float32")
     height, width = data.shape
 
     transform = from_bounds(
@@ -60,16 +58,19 @@ def save_geotiff(data, lons, lats, filepath):
         dst.write(data, 1)
 
 
-def get_existing_run_utc():
-    """Membaca run_utc terakhir dari metadata.json jika sudah ada."""
+def get_existing_meta():
     if not os.path.exists(META_PATH):
-        return None
+        return None, 0
     try:
         with open(META_PATH, "r") as f:
             meta = json.load(f)
-            return meta.get("run_utc")
+            run_utc = meta.get("run_utc")
+            max_step = 0
+            if meta.get("rain_6h"):
+                max_step = max(item["step"] for item in meta["rain_6h"])
+            return run_utc, max_step
     except Exception:
-        return None
+        return None, 0
 
 
 def cleanup_temp():
@@ -99,15 +100,15 @@ def main():
     ds_check.close()
     latest_run_utc = run_dt_utc.strftime("%Y-%m-%d %H:%M UTC")
 
-    existing_run_utc = get_existing_run_utc()
-    if existing_run_utc == latest_run_utc:
-        print(f"SKIP: Data untuk run {latest_run_utc} sudah ada di docs/data/.")
+    existing_run_utc, existing_steps = get_existing_meta()
+    if existing_run_utc == latest_run_utc and existing_steps >= MAX_STEP:
+        print(f"SKIP: Data run {latest_run_utc} sudah lengkap sampai +{existing_steps}h.")
         cleanup_temp()
         return
 
-    print(f"Run baru ditemukan: {latest_run_utc} (sebelumnya: {existing_run_utc})")
+    print(f"Run baru/belum lengkap: {latest_run_utc} (sebelumnya: {existing_run_utc}, +{existing_steps}h)")
 
-    # 2. Download seluruh step hanya jika ada run baru
+    # 2. Download seluruh step
     print("2. Mengunduh seluruh data ECMWF AIFS (aifs-single, param=tp)...")
     client.retrieve(
         type="fc",
@@ -116,7 +117,6 @@ def main():
         target=GRIB_FILE,
     )
 
-    # Hapus file .tif lama
     for old_file in glob.glob(os.path.join(OUTPUT_DIR, "*.tif")):
         os.remove(old_file)
 
@@ -132,7 +132,6 @@ def main():
     else:
         tp = tp.sel(latitude=slice(LAT_SOUTH, LAT_NORTH), longitude=slice(LON_WEST, LON_EAST))
 
-    run_dt_wib = run_dt_utc.astimezone(WIB)
     lons = tp.longitude.values
     lats = tp.latitude.values
     steps_hr = (tp.step.values / np.timedelta64(1, "h")).astype(int)
@@ -141,42 +140,44 @@ def main():
     metadata = {
         "model": "ECMWF AIFS (aifs-single)",
         "run_utc": latest_run_utc,
-        "run_wib": run_dt_wib.strftime("%d %b %Y %H:%M WIB"),
         "rain_6h": [],
         "rain_24h": [],
     }
 
-    print("4. Menyimpan GeoTIFF curah hujan 6 jaman...")
+    print("4. Menyimpan GeoTIFF curah hujan 6 jaman (UTC)...")
     for s in sorted(tp_by_step.keys()):
         if s == 0 or (s - 6) not in tp_by_step:
             continue
         rain_6h = np.clip(tp_by_step[s] - tp_by_step[s - 6], 0, None)
-        start_wib = (run_dt_utc + timedelta(hours=s - 6)).astimezone(WIB)
-        end_wib = (run_dt_utc + timedelta(hours=s)).astimezone(WIB)
+        start_utc = run_dt_utc + timedelta(hours=s - 6)
+        end_utc = run_dt_utc + timedelta(hours=s)
         filename = f"6h_{s:03d}.tif"
 
         save_geotiff(rain_6h, lons, lats, os.path.join(OUTPUT_DIR, filename))
         metadata["rain_6h"].append({
             "step": s,
             "file": f"data/{filename}",
-            "label": f"{start_wib.strftime('%d %b %H:%M')} - {end_wib.strftime('%H:%M WIB')} (+{s}j)",
+            "label": f"{start_utc.strftime('%d %b %H:%M')} - {end_utc.strftime('%H:%M UTC')} (+{s}h)",
         })
 
-    print("5. Menyimpan GeoTIFF curah hujan harian (24 jaman)...")
+    print("5. Menyimpan GeoTIFF curah hujan harian 00 UTC - 00 UTC...")
+    day_idx = 1
     for s in sorted(tp_by_step.keys()):
-        if s < 24 or s % 24 != 0 or (s - 24) not in tp_by_step:
+        end_utc = run_dt_utc + timedelta(hours=s)
+        # Hanya ambil batas yang tepat di 00:00 UTC dan punya pasangan 24 jam sebelumnya
+        if end_utc.hour != 0 or (s - 24) not in tp_by_step:
             continue
         rain_24h = np.clip(tp_by_step[s] - tp_by_step[s - 24], 0, None)
-        start_wib = (run_dt_utc + timedelta(hours=s - 24)).astimezone(WIB)
-        end_wib = (run_dt_utc + timedelta(hours=s)).astimezone(WIB)
+        start_utc = run_dt_utc + timedelta(hours=s - 24)
         filename = f"24h_{s:03d}.tif"
 
         save_geotiff(rain_24h, lons, lats, os.path.join(OUTPUT_DIR, filename))
         metadata["rain_24h"].append({
             "step": s,
             "file": f"data/{filename}",
-            "label": f"Hari ke-{s // 24}: {start_wib.strftime('%d %b %H:%M')} - {end_wib.strftime('%d %b %H:%M WIB')}",
+            "label": f"Day {day_idx}: {start_utc.strftime('%d %b %H:%M')} - {end_utc.strftime('%d %b %H:%M UTC')}",
         })
+        day_idx += 1
 
     with open(META_PATH, "w") as f:
         json.dump(metadata, f, indent=2)
