@@ -1,0 +1,6 @@
+ecmwf-opendata
+xarray
+cfgrib
+eccodes
+numpy
+rasterio
