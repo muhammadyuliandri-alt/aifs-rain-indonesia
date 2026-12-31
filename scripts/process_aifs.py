@@ -16,9 +16,9 @@ META_PATH = os.path.join(OUTPUT_DIR, "metadata.json")
 GRIB_FILE = "aifs_tp.grib2"
 CHECK_FILE = "aifs_check.grib2"
 
-# Batas wilayah Indonesia (Lat: 6°N s/d 11°S, Lon: 95°E s/d 141°E)
-LAT_NORTH, LAT_SOUTH = 6.0, -11.0
-LON_WEST, LON_EAST = 95.0, 141.0
+# Batas wilayah Indonesia (30° LU – 23° LS, 77° BT – 159° BT):
+LAT_NORTH, LAT_SOUTH = 30.0, -23.0
+LON_WEST, LON_EAST = 77.0, 159.0
 
 # Rentang forecast maksimal ECMWF AIFS (360 jam = 15 hari)
 MAX_STEP = 360
