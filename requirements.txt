@@ -3,4 +3,6 @@ xarray
 cfgrib
 eccodes
 numpy
+scipy
+Pillow
 rasterio
