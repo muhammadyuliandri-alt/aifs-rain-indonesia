@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prediksi Curah Hujan AIFS Indonesia (GeoTIFF)</title>
+  <title>Prediksi Curah Hujan AIFS (GeoTIFF)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     body, html { margin: 0; padding: 0; height: 100%; font-family: system-ui, sans-serif; }
@@ -92,14 +92,26 @@
 <script>
   const map = L.map("map").setView([3.5, 118], 4);
 
+  // Basemap gelap dasar (Esri gratis tanpa API key)
   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
     attribution: "Tiles &copy; Esri | Data: ECMWF AIFS Open Data",
     maxZoom: 12
   }).addTo(map);
 
+  // Pane khusus layer hujan (transparansi sekali di level pane agar bebas kedip)
   const weatherPane = map.createPane("weatherPane");
   weatherPane.style.zIndex = 400;
   weatherPane.style.opacity = "0.75";
+
+  // Pane khusus batas wilayah, garis pantai & label di ATAS layer hujan
+  const borderPane = map.createPane("borderPane");
+  borderPane.style.zIndex = 450;
+  borderPane.style.pointerEvents = "none";
+
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+    pane: "borderPane",
+    maxZoom: 12
+  }).addTo(map);
 
   // Skala 6 jaman (AIFS ENS Control)
   const BOUNDS_6H = [0.5, 2, 4, 10, 25, 50, 100, 250];
