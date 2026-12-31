@@ -67,7 +67,7 @@ def main():
         os.remove(old_file)
 
     print("1. Mengunduh data ECMWF AIFS (aifs-single, param=tp)...")
-    client = Client(source="ecmwf", model="aifs-single")
+    client = Client(source="azure", model="aifs-single")
     client.retrieve(
         type="fc",
         step=STEPS,
