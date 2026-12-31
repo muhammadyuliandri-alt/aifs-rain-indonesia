@@ -245,36 +245,23 @@
 
     const incoming = new GeoRasterLayer({
       georaster: georaster,
-      opacity: 0,
+      opacity: 1, // Langsung 1; transparansi sudah diatur oleh weatherPane (0.75)
       pane: "weatherPane",
       resolution: 256,
-      className: "dissolve-layer",
       pixelValuesToColorFn: (values) => getColor(values[0])
     });
 
     incoming.addTo(map);
     incoming.bringToFront();
 
-    // True Cross-Dissolve: incoming fade-in di atas layer lama tanpa fade-out layer lama
-    requestAnimationFrame(() => {
-      const container = incoming.getContainer ? incoming.getContainer() : null;
-      if (container) {
-        container.classList.add("dissolve-layer");
-        container.style.opacity = "0";
-        void container.offsetWidth; // paksa reflow agar transisi CSS pasti jalan
-        container.style.opacity = "1";
-      } else {
-        incoming.setOpacity(1);
-      }
-
-      const old = activeOverlay;
-      activeOverlay = incoming;
-      if (old && old !== incoming) {
-        setTimeout(() => {
-          if (map.hasLayer(old)) map.removeLayer(old);
-        }, 380);
-      }
-    });
+    // Hapus layer lama setelah layer baru selesai digambar (bebas kedip)
+    const old = activeOverlay;
+    activeOverlay = incoming;
+    if (old && old !== incoming) {
+      setTimeout(() => {
+        if (map.hasLayer(old)) map.removeLayer(old);
+      }, 150);
+    }
   }
 
   function togglePlay() {
