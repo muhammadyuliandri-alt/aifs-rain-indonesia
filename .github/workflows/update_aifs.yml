@@ -17,18 +17,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python (with pip cache)
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: "pip" # Otomatis cache folder download pip berdasarkan requirements.txt
 
-      - name: Install system library eccodes (wajib untuk cfgrib)
+      - name: Cache Python packages (venv/site-packages)
+        id: cache-python-pkgs
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/lib/python3.11/site-packages
+          key: ${{ runner.os }}-py311-pkgs-${{ hashFiles('requirements.txt') }}
+
+      - name: Install system library eccodes (skip jika sudah ada)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libeccodes-dev libeccodes-tools
+          if ! dpkg -s libeccodes-dev >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libeccodes-dev libeccodes-tools
+          else
+            echo "libeccodes sudah terpasang, skip instalasi."
+          fi
 
-      - name: Install Python dependencies
-        run: pip install -r requirements.txt
+      - name: Install Python dependencies (skip jika cache tersedia)
+        if: steps.cache-python-pkgs.outputs.cache-hit != 'true'
+        run: pip install --user -r requirements.txt
 
       - name: Run AIFS processing script
         run: python scripts/process_aifs.py
