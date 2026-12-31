@@ -174,19 +174,9 @@
   let activeOverlay = null;
   let currentGeoraster = null;
   let georasterCache = {};
+  let imageCache = {};
   let playTimer = null;
   let renderToken = 0;
-
-  function getColor(val) {
-    if (val === null || val === undefined || isNaN(val)) return null;
-    const bounds = currentMode === "6h" ? BOUNDS_6H : BOUNDS_24H;
-    const colors = currentMode === "6h" ? COLORS_6H : COLORS_24H;
-    if (val < bounds[0]) return null;
-    for (let i = colors.length - 1; i >= 0; i--) {
-      if (val >= bounds[i]) return colors[i];
-    }
-    return null;
-  }
 
   function updateLegend(mode) {
     const titleEl = document.getElementById("legend-title");
@@ -208,6 +198,7 @@
     }
   }
 
+  // Interpolasi Bilinear untuk pembacaan nilai mm (hover & render halus)
   function getPixelValue(lat, lng, g = currentGeoraster) {
     if (!g) return null;
     if (lng < g.xmin || lng > g.xmax || lat < g.ymin || lat > g.ymax) return null;
@@ -242,8 +233,8 @@
     return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
   }
 
-  // 2. Render GeoTIFF ke canvas dengan interpolasi bilinear (4x lebih halus)
-  function renderSmoothImage(georaster, scale = 4) {
+  // Render GeoTIFF ke canvas dengan interpolasi bilinear (4x lebih halus)
+  function renderSmoothImage(georaster, mode, scale = 4) {
     const w = georaster.width * scale;
     const h = georaster.height * scale;
     const canvas = document.createElement("canvas");
@@ -253,8 +244,8 @@
     const imgData = ctx.createImageData(w, h);
     const buf = imgData.data;
 
-    const bounds = currentMode === "6h" ? BOUNDS_6H : BOUNDS_24H;
-    const colorsRgb = (currentMode === "6h" ? COLORS_6H : COLORS_24H).map(hexToRgb);
+    const bounds = mode === "6h" ? BOUNDS_6H : BOUNDS_24H;
+    const colorsRgb = (mode === "6h" ? COLORS_6H : COLORS_24H).map(hexToRgb);
 
     for (let py = 0; py < h; py++) {
       const lat = georaster.ymax - ((py + 0.5) / h) * (georaster.ymax - georaster.ymin);
@@ -281,6 +272,14 @@
     }
     ctx.putImageData(imgData, 0, 0);
     return canvas.toDataURL("image/png");
+  }
+
+  function getRenderedImage(file, georaster, mode) {
+    const key = `${mode}_${file}`;
+    if (!imageCache[key]) {
+      imageCache[key] = renderSmoothImage(georaster, mode, 4);
+    }
+    return imageCache[key];
   }
 
   map.on("mousemove", (e) => {
@@ -322,7 +321,15 @@
   }
 
   function preloadAll(frames) {
-    frames.forEach((f) => loadGeoraster(f.file).catch(() => {}));
+    const modeSnapshot = currentMode;
+    frames.forEach((f, i) => {
+      setTimeout(async () => {
+        try {
+          const g = await loadGeoraster(f.file);
+          getRenderedImage(f.file, g, modeSnapshot);
+        } catch (e) {}
+      }, i * 60);
+    });
   }
 
   function setMode(mode) {
@@ -355,6 +362,7 @@
     idx = (idx + frames.length) % frames.length;
     currentStep = idx;
     const frame = frames[idx];
+    const modeSnapshot = currentMode;
     const myToken = ++renderToken;
 
     document.getElementById("time-label").innerText = frame.label;
@@ -365,20 +373,17 @@
     currentGeoraster = georaster;
 
     const imgBounds = [[georaster.ymin, georaster.xmin], [georaster.ymax, georaster.xmax]];
-    const imgUrl = renderSmoothImage(georaster, 4); // Ubah ke 5 atau 6 jika ingin lebih halus lagi
+    const imgUrl = getRenderedImage(frame.file, georaster, modeSnapshot);
 
-    const incoming = L.imageOverlay(imgUrl, imgBounds, {
-      pane: "weatherPane",
-      opacity: 1,
-      interactive: false
-    }).addTo(map);
-
-    const old = activeOverlay;
-    activeOverlay = incoming;
-    if (old && old !== incoming) {
-      setTimeout(() => {
-        if (map.hasLayer(old)) map.removeLayer(old);
-      }, 120);
+    if (!activeOverlay) {
+      activeOverlay = L.imageOverlay(imgUrl, imgBounds, {
+        pane: "weatherPane",
+        opacity: 1,
+        interactive: false
+      }).addTo(map);
+    } else {
+      activeOverlay.setBounds(imgBounds);
+      activeOverlay.setUrl(imgUrl);
     }
   }
 
