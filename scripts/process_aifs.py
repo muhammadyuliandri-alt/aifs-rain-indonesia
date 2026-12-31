@@ -20,12 +20,10 @@ META_PATH = os.path.join(OUTPUT_DIR, "metadata.json")
 LAT_NORTH, LAT_SOUTH = 30.0, -23.0
 LON_WEST, LON_EAST = 77.0, 159.0
 
-WIB = timezone(timedelta(hours=7))
-
 # Daftar 3 model yang diproses (tanpa MSLP, hanya tp)
 MODELS = {
     "aifs_single": {
-        "label": "AIFS Single",
+        "label": "AIFS Single (0.25°)",
         "source": "azure",
         "model": "aifs-single",
         "type": "fc",
@@ -33,7 +31,7 @@ MODELS = {
         "upscale": 4,   # 0.25° -> 0.0625° (halus)
     },
     "aifs_ens_cf": {
-        "label": "AIFS ENS Control (cf)",
+        "label": "AIFS ENS Control / cf (0.25°)",
         "source": "azure",
         "model": "aifs-ens",
         "type": "cf",
@@ -186,11 +184,17 @@ def process_model(key, cfg, existing_models):
     else:
         tp = tp.sel(latitude=slice(LAT_SOUTH, LAT_NORTH), longitude=slice(LON_WEST, LON_EAST))
 
-    run_dt_wib = run_dt_utc.astimezone(WIB)
+    # IFS Open Data memakai satuan meter (m), AIFS memakai kg/m^2 (mm).
+    # Jika modelnya IFS atau satuannya 'm', kalikan 1000 agar menjadi mm.
+    unit = str(tp.attrs.get("units", "")).lower()
+    scale = 1000.0 if (cfg["model"] == "ifs" or unit == "m") else 1.0
+    if scale != 1.0:
+        print(f"Konversi satuan [{cfg['label']}]: '{unit}' -> mm (x{scale})")
+
     lons = tp.longitude.values
     lats = tp.latitude.values
     steps_hr = (tp.step.values / np.timedelta64(1, "h")).astype(int)
-    tp_by_step = {int(s): tp.isel(step=i).values for i, s in enumerate(steps_hr)}
+    tp_by_step = {int(s): tp.isel(step=i).values * scale for i, s in enumerate(steps_hr)}
 
     bounds_leaflet = [
         [float(lats.min()), float(lons.min())],
@@ -200,18 +204,18 @@ def process_model(key, cfg, existing_models):
     model_meta = {
         "label": cfg["label"],
         "run_utc": latest_run_utc,
-        "run_wib": run_dt_wib.strftime("%d %b %Y %H:%M WIB"),
         "bounds": bounds_leaflet,
         "rain_6h": [],
         "rain_24h": [],
     }
 
+    # 1. Curah hujan 6 jaman (format label UTC)
     for s in sorted(tp_by_step.keys()):
         if s == 0 or (s - 6) not in tp_by_step:
             continue
         rain_6h = np.clip(tp_by_step[s] - tp_by_step[s - 6], 0, None)
-        start_wib = (run_dt_utc + timedelta(hours=s - 6)).astimezone(WIB)
-        end_wib = (run_dt_utc + timedelta(hours=s)).astimezone(WIB)
+        start_utc = run_dt_utc + timedelta(hours=s - 6)
+        end_utc = run_dt_utc + timedelta(hours=s)
         tif_name = f"6h_{s:03d}.tif"
         png_name = f"6h_{s:03d}.png"
 
@@ -222,15 +226,18 @@ def process_model(key, cfg, existing_models):
             "step": s,
             "file": f"data/{key}/{tif_name}",
             "img": f"data/{key}/{png_name}",
-            "label": f"{start_wib.strftime('%d %b %H:%M')} - {end_wib.strftime('%H:%M WIB')} (+{s}j)",
+            "label": f"{start_utc.strftime('%d %b %H:%M')} - {end_utc.strftime('%H:%M UTC')} (+{s}j)",
         })
 
-    for s in sorted(tp_by_step.keys()):
-        if s < 24 or s % 24 != 0 or (s - 24) not in tp_by_step:
+    # 2. Curah hujan harian SELALU dari 00 UTC sampai 00 UTC berikutnya
+    sorted_steps = sorted(tp_by_step.keys())
+    for s in sorted_steps:
+        end_utc = run_dt_utc + timedelta(hours=s)
+        # Hanya ambil titik waktu yang tepat jatuh di jam 00:00 UTC
+        if end_utc.hour != 0 or (s - 24) not in tp_by_step:
             continue
         rain_24h = np.clip(tp_by_step[s] - tp_by_step[s - 24], 0, None)
-        start_wib = (run_dt_utc + timedelta(hours=s - 24)).astimezone(WIB)
-        end_wib = (run_dt_utc + timedelta(hours=s)).astimezone(WIB)
+        start_utc = run_dt_utc + timedelta(hours=s - 24)
         tif_name = f"24h_{s:03d}.tif"
         png_name = f"24h_{s:03d}.png"
 
@@ -241,7 +248,7 @@ def process_model(key, cfg, existing_models):
             "step": s,
             "file": f"data/{key}/{tif_name}",
             "img": f"data/{key}/{png_name}",
-            "label": f"Hari ke-{s // 24}: {start_wib.strftime('%d %b %H:%M')} - {end_wib.strftime('%d %b %H:%M WIB')}",
+            "label": f"{start_utc.strftime('%d %b 00:00')} - {end_utc.strftime('%d %b 00:00 UTC')}",
         })
 
     ds.close()
