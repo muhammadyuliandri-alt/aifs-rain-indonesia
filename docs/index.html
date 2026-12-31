@@ -99,8 +99,8 @@
 <script>
   const map = L.map("map").setView([-2.5, 118], 5);
 
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-    attribution: "&copy; OpenStreetMap &copy; CARTO | Data: ECMWF AIFS Open Data",
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "Tiles &copy; Esri | Data: ECMWF AIFS Open Data",
     maxZoom: 12
   }).addTo(map);
 
