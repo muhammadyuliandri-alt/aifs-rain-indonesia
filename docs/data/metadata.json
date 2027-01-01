@@ -1,9 +1,9 @@
 {
-  "v": 1798754891,
+  "v": 1798765224,
   "models": {
     "aifs_single": {
       "label": "AIFS Single (0.25\u00b0)",
-      "run_utc": "2026-12-31 12:00 UTC",
+      "run_utc": "2026-12-31 18:00 UTC",
       "bounds": [
         [
           -23.0,
@@ -19,453 +19,453 @@
           "step": 6,
           "file": "data/aifs_single/6h_006.tif",
           "img": "data/aifs_single/6h_006.png",
-          "label": "31 Dec 12:00 - 18:00 UTC (+6j)"
+          "label": "31 Dec 18:00 - 00:00 UTC (+6j)"
         },
         {
           "step": 12,
           "file": "data/aifs_single/6h_012.tif",
           "img": "data/aifs_single/6h_012.png",
-          "label": "31 Dec 18:00 - 00:00 UTC (+12j)"
+          "label": "01 Jan 00:00 - 06:00 UTC (+12j)"
         },
         {
           "step": 18,
           "file": "data/aifs_single/6h_018.tif",
           "img": "data/aifs_single/6h_018.png",
-          "label": "01 Jan 00:00 - 06:00 UTC (+18j)"
+          "label": "01 Jan 06:00 - 12:00 UTC (+18j)"
         },
         {
           "step": 24,
           "file": "data/aifs_single/6h_024.tif",
           "img": "data/aifs_single/6h_024.png",
-          "label": "01 Jan 06:00 - 12:00 UTC (+24j)"
+          "label": "01 Jan 12:00 - 18:00 UTC (+24j)"
         },
         {
           "step": 30,
           "file": "data/aifs_single/6h_030.tif",
           "img": "data/aifs_single/6h_030.png",
-          "label": "01 Jan 12:00 - 18:00 UTC (+30j)"
+          "label": "01 Jan 18:00 - 00:00 UTC (+30j)"
         },
         {
           "step": 36,
           "file": "data/aifs_single/6h_036.tif",
           "img": "data/aifs_single/6h_036.png",
-          "label": "01 Jan 18:00 - 00:00 UTC (+36j)"
+          "label": "02 Jan 00:00 - 06:00 UTC (+36j)"
         },
         {
           "step": 42,
           "file": "data/aifs_single/6h_042.tif",
           "img": "data/aifs_single/6h_042.png",
-          "label": "02 Jan 00:00 - 06:00 UTC (+42j)"
+          "label": "02 Jan 06:00 - 12:00 UTC (+42j)"
         },
         {
           "step": 48,
           "file": "data/aifs_single/6h_048.tif",
           "img": "data/aifs_single/6h_048.png",
-          "label": "02 Jan 06:00 - 12:00 UTC (+48j)"
+          "label": "02 Jan 12:00 - 18:00 UTC (+48j)"
         },
         {
           "step": 54,
           "file": "data/aifs_single/6h_054.tif",
           "img": "data/aifs_single/6h_054.png",
-          "label": "02 Jan 12:00 - 18:00 UTC (+54j)"
+          "label": "02 Jan 18:00 - 00:00 UTC (+54j)"
         },
         {
           "step": 60,
           "file": "data/aifs_single/6h_060.tif",
           "img": "data/aifs_single/6h_060.png",
-          "label": "02 Jan 18:00 - 00:00 UTC (+60j)"
+          "label": "03 Jan 00:00 - 06:00 UTC (+60j)"
         },
         {
           "step": 66,
           "file": "data/aifs_single/6h_066.tif",
           "img": "data/aifs_single/6h_066.png",
-          "label": "03 Jan 00:00 - 06:00 UTC (+66j)"
+          "label": "03 Jan 06:00 - 12:00 UTC (+66j)"
         },
         {
           "step": 72,
           "file": "data/aifs_single/6h_072.tif",
           "img": "data/aifs_single/6h_072.png",
-          "label": "03 Jan 06:00 - 12:00 UTC (+72j)"
+          "label": "03 Jan 12:00 - 18:00 UTC (+72j)"
         },
         {
           "step": 78,
           "file": "data/aifs_single/6h_078.tif",
           "img": "data/aifs_single/6h_078.png",
-          "label": "03 Jan 12:00 - 18:00 UTC (+78j)"
+          "label": "03 Jan 18:00 - 00:00 UTC (+78j)"
         },
         {
           "step": 84,
           "file": "data/aifs_single/6h_084.tif",
           "img": "data/aifs_single/6h_084.png",
-          "label": "03 Jan 18:00 - 00:00 UTC (+84j)"
+          "label": "04 Jan 00:00 - 06:00 UTC (+84j)"
         },
         {
           "step": 90,
           "file": "data/aifs_single/6h_090.tif",
           "img": "data/aifs_single/6h_090.png",
-          "label": "04 Jan 00:00 - 06:00 UTC (+90j)"
+          "label": "04 Jan 06:00 - 12:00 UTC (+90j)"
         },
         {
           "step": 96,
           "file": "data/aifs_single/6h_096.tif",
           "img": "data/aifs_single/6h_096.png",
-          "label": "04 Jan 06:00 - 12:00 UTC (+96j)"
+          "label": "04 Jan 12:00 - 18:00 UTC (+96j)"
         },
         {
           "step": 102,
           "file": "data/aifs_single/6h_102.tif",
           "img": "data/aifs_single/6h_102.png",
-          "label": "04 Jan 12:00 - 18:00 UTC (+102j)"
+          "label": "04 Jan 18:00 - 00:00 UTC (+102j)"
         },
         {
           "step": 108,
           "file": "data/aifs_single/6h_108.tif",
           "img": "data/aifs_single/6h_108.png",
-          "label": "04 Jan 18:00 - 00:00 UTC (+108j)"
+          "label": "05 Jan 00:00 - 06:00 UTC (+108j)"
         },
         {
           "step": 114,
           "file": "data/aifs_single/6h_114.tif",
           "img": "data/aifs_single/6h_114.png",
-          "label": "05 Jan 00:00 - 06:00 UTC (+114j)"
+          "label": "05 Jan 06:00 - 12:00 UTC (+114j)"
         },
         {
           "step": 120,
           "file": "data/aifs_single/6h_120.tif",
           "img": "data/aifs_single/6h_120.png",
-          "label": "05 Jan 06:00 - 12:00 UTC (+120j)"
+          "label": "05 Jan 12:00 - 18:00 UTC (+120j)"
         },
         {
           "step": 126,
           "file": "data/aifs_single/6h_126.tif",
           "img": "data/aifs_single/6h_126.png",
-          "label": "05 Jan 12:00 - 18:00 UTC (+126j)"
+          "label": "05 Jan 18:00 - 00:00 UTC (+126j)"
         },
         {
           "step": 132,
           "file": "data/aifs_single/6h_132.tif",
           "img": "data/aifs_single/6h_132.png",
-          "label": "05 Jan 18:00 - 00:00 UTC (+132j)"
+          "label": "06 Jan 00:00 - 06:00 UTC (+132j)"
         },
         {
           "step": 138,
           "file": "data/aifs_single/6h_138.tif",
           "img": "data/aifs_single/6h_138.png",
-          "label": "06 Jan 00:00 - 06:00 UTC (+138j)"
+          "label": "06 Jan 06:00 - 12:00 UTC (+138j)"
         },
         {
           "step": 144,
           "file": "data/aifs_single/6h_144.tif",
           "img": "data/aifs_single/6h_144.png",
-          "label": "06 Jan 06:00 - 12:00 UTC (+144j)"
+          "label": "06 Jan 12:00 - 18:00 UTC (+144j)"
         },
         {
           "step": 150,
           "file": "data/aifs_single/6h_150.tif",
           "img": "data/aifs_single/6h_150.png",
-          "label": "06 Jan 12:00 - 18:00 UTC (+150j)"
+          "label": "06 Jan 18:00 - 00:00 UTC (+150j)"
         },
         {
           "step": 156,
           "file": "data/aifs_single/6h_156.tif",
           "img": "data/aifs_single/6h_156.png",
-          "label": "06 Jan 18:00 - 00:00 UTC (+156j)"
+          "label": "07 Jan 00:00 - 06:00 UTC (+156j)"
         },
         {
           "step": 162,
           "file": "data/aifs_single/6h_162.tif",
           "img": "data/aifs_single/6h_162.png",
-          "label": "07 Jan 00:00 - 06:00 UTC (+162j)"
+          "label": "07 Jan 06:00 - 12:00 UTC (+162j)"
         },
         {
           "step": 168,
           "file": "data/aifs_single/6h_168.tif",
           "img": "data/aifs_single/6h_168.png",
-          "label": "07 Jan 06:00 - 12:00 UTC (+168j)"
+          "label": "07 Jan 12:00 - 18:00 UTC (+168j)"
         },
         {
           "step": 174,
           "file": "data/aifs_single/6h_174.tif",
           "img": "data/aifs_single/6h_174.png",
-          "label": "07 Jan 12:00 - 18:00 UTC (+174j)"
+          "label": "07 Jan 18:00 - 00:00 UTC (+174j)"
         },
         {
           "step": 180,
           "file": "data/aifs_single/6h_180.tif",
           "img": "data/aifs_single/6h_180.png",
-          "label": "07 Jan 18:00 - 00:00 UTC (+180j)"
+          "label": "08 Jan 00:00 - 06:00 UTC (+180j)"
         },
         {
           "step": 186,
           "file": "data/aifs_single/6h_186.tif",
           "img": "data/aifs_single/6h_186.png",
-          "label": "08 Jan 00:00 - 06:00 UTC (+186j)"
+          "label": "08 Jan 06:00 - 12:00 UTC (+186j)"
         },
         {
           "step": 192,
           "file": "data/aifs_single/6h_192.tif",
           "img": "data/aifs_single/6h_192.png",
-          "label": "08 Jan 06:00 - 12:00 UTC (+192j)"
+          "label": "08 Jan 12:00 - 18:00 UTC (+192j)"
         },
         {
           "step": 198,
           "file": "data/aifs_single/6h_198.tif",
           "img": "data/aifs_single/6h_198.png",
-          "label": "08 Jan 12:00 - 18:00 UTC (+198j)"
+          "label": "08 Jan 18:00 - 00:00 UTC (+198j)"
         },
         {
           "step": 204,
           "file": "data/aifs_single/6h_204.tif",
           "img": "data/aifs_single/6h_204.png",
-          "label": "08 Jan 18:00 - 00:00 UTC (+204j)"
+          "label": "09 Jan 00:00 - 06:00 UTC (+204j)"
         },
         {
           "step": 210,
           "file": "data/aifs_single/6h_210.tif",
           "img": "data/aifs_single/6h_210.png",
-          "label": "09 Jan 00:00 - 06:00 UTC (+210j)"
+          "label": "09 Jan 06:00 - 12:00 UTC (+210j)"
         },
         {
           "step": 216,
           "file": "data/aifs_single/6h_216.tif",
           "img": "data/aifs_single/6h_216.png",
-          "label": "09 Jan 06:00 - 12:00 UTC (+216j)"
+          "label": "09 Jan 12:00 - 18:00 UTC (+216j)"
         },
         {
           "step": 222,
           "file": "data/aifs_single/6h_222.tif",
           "img": "data/aifs_single/6h_222.png",
-          "label": "09 Jan 12:00 - 18:00 UTC (+222j)"
+          "label": "09 Jan 18:00 - 00:00 UTC (+222j)"
         },
         {
           "step": 228,
           "file": "data/aifs_single/6h_228.tif",
           "img": "data/aifs_single/6h_228.png",
-          "label": "09 Jan 18:00 - 00:00 UTC (+228j)"
+          "label": "10 Jan 00:00 - 06:00 UTC (+228j)"
         },
         {
           "step": 234,
           "file": "data/aifs_single/6h_234.tif",
           "img": "data/aifs_single/6h_234.png",
-          "label": "10 Jan 00:00 - 06:00 UTC (+234j)"
+          "label": "10 Jan 06:00 - 12:00 UTC (+234j)"
         },
         {
           "step": 240,
           "file": "data/aifs_single/6h_240.tif",
           "img": "data/aifs_single/6h_240.png",
-          "label": "10 Jan 06:00 - 12:00 UTC (+240j)"
+          "label": "10 Jan 12:00 - 18:00 UTC (+240j)"
         },
         {
           "step": 246,
           "file": "data/aifs_single/6h_246.tif",
           "img": "data/aifs_single/6h_246.png",
-          "label": "10 Jan 12:00 - 18:00 UTC (+246j)"
+          "label": "10 Jan 18:00 - 00:00 UTC (+246j)"
         },
         {
           "step": 252,
           "file": "data/aifs_single/6h_252.tif",
           "img": "data/aifs_single/6h_252.png",
-          "label": "10 Jan 18:00 - 00:00 UTC (+252j)"
+          "label": "11 Jan 00:00 - 06:00 UTC (+252j)"
         },
         {
           "step": 258,
           "file": "data/aifs_single/6h_258.tif",
           "img": "data/aifs_single/6h_258.png",
-          "label": "11 Jan 00:00 - 06:00 UTC (+258j)"
+          "label": "11 Jan 06:00 - 12:00 UTC (+258j)"
         },
         {
           "step": 264,
           "file": "data/aifs_single/6h_264.tif",
           "img": "data/aifs_single/6h_264.png",
-          "label": "11 Jan 06:00 - 12:00 UTC (+264j)"
+          "label": "11 Jan 12:00 - 18:00 UTC (+264j)"
         },
         {
           "step": 270,
           "file": "data/aifs_single/6h_270.tif",
           "img": "data/aifs_single/6h_270.png",
-          "label": "11 Jan 12:00 - 18:00 UTC (+270j)"
+          "label": "11 Jan 18:00 - 00:00 UTC (+270j)"
         },
         {
           "step": 276,
           "file": "data/aifs_single/6h_276.tif",
           "img": "data/aifs_single/6h_276.png",
-          "label": "11 Jan 18:00 - 00:00 UTC (+276j)"
+          "label": "12 Jan 00:00 - 06:00 UTC (+276j)"
         },
         {
           "step": 282,
           "file": "data/aifs_single/6h_282.tif",
           "img": "data/aifs_single/6h_282.png",
-          "label": "12 Jan 00:00 - 06:00 UTC (+282j)"
+          "label": "12 Jan 06:00 - 12:00 UTC (+282j)"
         },
         {
           "step": 288,
           "file": "data/aifs_single/6h_288.tif",
           "img": "data/aifs_single/6h_288.png",
-          "label": "12 Jan 06:00 - 12:00 UTC (+288j)"
+          "label": "12 Jan 12:00 - 18:00 UTC (+288j)"
         },
         {
           "step": 294,
           "file": "data/aifs_single/6h_294.tif",
           "img": "data/aifs_single/6h_294.png",
-          "label": "12 Jan 12:00 - 18:00 UTC (+294j)"
+          "label": "12 Jan 18:00 - 00:00 UTC (+294j)"
         },
         {
           "step": 300,
           "file": "data/aifs_single/6h_300.tif",
           "img": "data/aifs_single/6h_300.png",
-          "label": "12 Jan 18:00 - 00:00 UTC (+300j)"
+          "label": "13 Jan 00:00 - 06:00 UTC (+300j)"
         },
         {
           "step": 306,
           "file": "data/aifs_single/6h_306.tif",
           "img": "data/aifs_single/6h_306.png",
-          "label": "13 Jan 00:00 - 06:00 UTC (+306j)"
+          "label": "13 Jan 06:00 - 12:00 UTC (+306j)"
         },
         {
           "step": 312,
           "file": "data/aifs_single/6h_312.tif",
           "img": "data/aifs_single/6h_312.png",
-          "label": "13 Jan 06:00 - 12:00 UTC (+312j)"
+          "label": "13 Jan 12:00 - 18:00 UTC (+312j)"
         },
         {
           "step": 318,
           "file": "data/aifs_single/6h_318.tif",
           "img": "data/aifs_single/6h_318.png",
-          "label": "13 Jan 12:00 - 18:00 UTC (+318j)"
+          "label": "13 Jan 18:00 - 00:00 UTC (+318j)"
         },
         {
           "step": 324,
           "file": "data/aifs_single/6h_324.tif",
           "img": "data/aifs_single/6h_324.png",
-          "label": "13 Jan 18:00 - 00:00 UTC (+324j)"
+          "label": "14 Jan 00:00 - 06:00 UTC (+324j)"
         },
         {
           "step": 330,
           "file": "data/aifs_single/6h_330.tif",
           "img": "data/aifs_single/6h_330.png",
-          "label": "14 Jan 00:00 - 06:00 UTC (+330j)"
+          "label": "14 Jan 06:00 - 12:00 UTC (+330j)"
         },
         {
           "step": 336,
           "file": "data/aifs_single/6h_336.tif",
           "img": "data/aifs_single/6h_336.png",
-          "label": "14 Jan 06:00 - 12:00 UTC (+336j)"
+          "label": "14 Jan 12:00 - 18:00 UTC (+336j)"
         },
         {
           "step": 342,
           "file": "data/aifs_single/6h_342.tif",
           "img": "data/aifs_single/6h_342.png",
-          "label": "14 Jan 12:00 - 18:00 UTC (+342j)"
+          "label": "14 Jan 18:00 - 00:00 UTC (+342j)"
         },
         {
           "step": 348,
           "file": "data/aifs_single/6h_348.tif",
           "img": "data/aifs_single/6h_348.png",
-          "label": "14 Jan 18:00 - 00:00 UTC (+348j)"
+          "label": "15 Jan 00:00 - 06:00 UTC (+348j)"
         },
         {
           "step": 354,
           "file": "data/aifs_single/6h_354.tif",
           "img": "data/aifs_single/6h_354.png",
-          "label": "15 Jan 00:00 - 06:00 UTC (+354j)"
+          "label": "15 Jan 06:00 - 12:00 UTC (+354j)"
         },
         {
           "step": 360,
           "file": "data/aifs_single/6h_360.tif",
           "img": "data/aifs_single/6h_360.png",
-          "label": "15 Jan 06:00 - 12:00 UTC (+360j)"
+          "label": "15 Jan 12:00 - 18:00 UTC (+360j)"
         }
       ],
       "rain_24h": [
         {
-          "step": 36,
-          "file": "data/aifs_single/24h_036.tif",
-          "img": "data/aifs_single/24h_036.png",
+          "step": 30,
+          "file": "data/aifs_single/24h_030.tif",
+          "img": "data/aifs_single/24h_030.png",
           "label": "01 Jan 00:00 - 02 Jan 00:00 UTC"
         },
         {
-          "step": 60,
-          "file": "data/aifs_single/24h_060.tif",
-          "img": "data/aifs_single/24h_060.png",
+          "step": 54,
+          "file": "data/aifs_single/24h_054.tif",
+          "img": "data/aifs_single/24h_054.png",
           "label": "02 Jan 00:00 - 03 Jan 00:00 UTC"
         },
         {
-          "step": 84,
-          "file": "data/aifs_single/24h_084.tif",
-          "img": "data/aifs_single/24h_084.png",
+          "step": 78,
+          "file": "data/aifs_single/24h_078.tif",
+          "img": "data/aifs_single/24h_078.png",
           "label": "03 Jan 00:00 - 04 Jan 00:00 UTC"
         },
         {
-          "step": 108,
-          "file": "data/aifs_single/24h_108.tif",
-          "img": "data/aifs_single/24h_108.png",
+          "step": 102,
+          "file": "data/aifs_single/24h_102.tif",
+          "img": "data/aifs_single/24h_102.png",
           "label": "04 Jan 00:00 - 05 Jan 00:00 UTC"
         },
         {
-          "step": 132,
-          "file": "data/aifs_single/24h_132.tif",
-          "img": "data/aifs_single/24h_132.png",
+          "step": 126,
+          "file": "data/aifs_single/24h_126.tif",
+          "img": "data/aifs_single/24h_126.png",
           "label": "05 Jan 00:00 - 06 Jan 00:00 UTC"
         },
         {
-          "step": 156,
-          "file": "data/aifs_single/24h_156.tif",
-          "img": "data/aifs_single/24h_156.png",
+          "step": 150,
+          "file": "data/aifs_single/24h_150.tif",
+          "img": "data/aifs_single/24h_150.png",
           "label": "06 Jan 00:00 - 07 Jan 00:00 UTC"
         },
         {
-          "step": 180,
-          "file": "data/aifs_single/24h_180.tif",
-          "img": "data/aifs_single/24h_180.png",
+          "step": 174,
+          "file": "data/aifs_single/24h_174.tif",
+          "img": "data/aifs_single/24h_174.png",
           "label": "07 Jan 00:00 - 08 Jan 00:00 UTC"
         },
         {
-          "step": 204,
-          "file": "data/aifs_single/24h_204.tif",
-          "img": "data/aifs_single/24h_204.png",
+          "step": 198,
+          "file": "data/aifs_single/24h_198.tif",
+          "img": "data/aifs_single/24h_198.png",
           "label": "08 Jan 00:00 - 09 Jan 00:00 UTC"
         },
         {
-          "step": 228,
-          "file": "data/aifs_single/24h_228.tif",
-          "img": "data/aifs_single/24h_228.png",
+          "step": 222,
+          "file": "data/aifs_single/24h_222.tif",
+          "img": "data/aifs_single/24h_222.png",
           "label": "09 Jan 00:00 - 10 Jan 00:00 UTC"
         },
         {
-          "step": 252,
-          "file": "data/aifs_single/24h_252.tif",
-          "img": "data/aifs_single/24h_252.png",
+          "step": 246,
+          "file": "data/aifs_single/24h_246.tif",
+          "img": "data/aifs_single/24h_246.png",
           "label": "10 Jan 00:00 - 11 Jan 00:00 UTC"
         },
         {
-          "step": 276,
-          "file": "data/aifs_single/24h_276.tif",
-          "img": "data/aifs_single/24h_276.png",
+          "step": 270,
+          "file": "data/aifs_single/24h_270.tif",
+          "img": "data/aifs_single/24h_270.png",
           "label": "11 Jan 00:00 - 12 Jan 00:00 UTC"
         },
         {
-          "step": 300,
-          "file": "data/aifs_single/24h_300.tif",
-          "img": "data/aifs_single/24h_300.png",
+          "step": 294,
+          "file": "data/aifs_single/24h_294.tif",
+          "img": "data/aifs_single/24h_294.png",
           "label": "12 Jan 00:00 - 13 Jan 00:00 UTC"
         },
         {
-          "step": 324,
-          "file": "data/aifs_single/24h_324.tif",
-          "img": "data/aifs_single/24h_324.png",
+          "step": 318,
+          "file": "data/aifs_single/24h_318.tif",
+          "img": "data/aifs_single/24h_318.png",
           "label": "13 Jan 00:00 - 14 Jan 00:00 UTC"
         },
         {
-          "step": 348,
-          "file": "data/aifs_single/24h_348.tif",
-          "img": "data/aifs_single/24h_348.png",
+          "step": 342,
+          "file": "data/aifs_single/24h_342.tif",
+          "img": "data/aifs_single/24h_342.png",
           "label": "14 Jan 00:00 - 15 Jan 00:00 UTC"
         }
       ]
     },
     "aifs_ens_cf": {
       "label": "AIFS ENS Control / cf (0.25\u00b0)",
-      "run_utc": "2026-12-31 12:00 UTC",
+      "run_utc": "2026-12-31 18:00 UTC",
       "bounds": [
         [
           -23.0,
@@ -481,453 +481,453 @@
           "step": 6,
           "file": "data/aifs_ens_cf/6h_006.tif",
           "img": "data/aifs_ens_cf/6h_006.png",
-          "label": "31 Dec 12:00 - 18:00 UTC (+6j)"
+          "label": "31 Dec 18:00 - 00:00 UTC (+6j)"
         },
         {
           "step": 12,
           "file": "data/aifs_ens_cf/6h_012.tif",
           "img": "data/aifs_ens_cf/6h_012.png",
-          "label": "31 Dec 18:00 - 00:00 UTC (+12j)"
+          "label": "01 Jan 00:00 - 06:00 UTC (+12j)"
         },
         {
           "step": 18,
           "file": "data/aifs_ens_cf/6h_018.tif",
           "img": "data/aifs_ens_cf/6h_018.png",
-          "label": "01 Jan 00:00 - 06:00 UTC (+18j)"
+          "label": "01 Jan 06:00 - 12:00 UTC (+18j)"
         },
         {
           "step": 24,
           "file": "data/aifs_ens_cf/6h_024.tif",
           "img": "data/aifs_ens_cf/6h_024.png",
-          "label": "01 Jan 06:00 - 12:00 UTC (+24j)"
+          "label": "01 Jan 12:00 - 18:00 UTC (+24j)"
         },
         {
           "step": 30,
           "file": "data/aifs_ens_cf/6h_030.tif",
           "img": "data/aifs_ens_cf/6h_030.png",
-          "label": "01 Jan 12:00 - 18:00 UTC (+30j)"
+          "label": "01 Jan 18:00 - 00:00 UTC (+30j)"
         },
         {
           "step": 36,
           "file": "data/aifs_ens_cf/6h_036.tif",
           "img": "data/aifs_ens_cf/6h_036.png",
-          "label": "01 Jan 18:00 - 00:00 UTC (+36j)"
+          "label": "02 Jan 00:00 - 06:00 UTC (+36j)"
         },
         {
           "step": 42,
           "file": "data/aifs_ens_cf/6h_042.tif",
           "img": "data/aifs_ens_cf/6h_042.png",
-          "label": "02 Jan 00:00 - 06:00 UTC (+42j)"
+          "label": "02 Jan 06:00 - 12:00 UTC (+42j)"
         },
         {
           "step": 48,
           "file": "data/aifs_ens_cf/6h_048.tif",
           "img": "data/aifs_ens_cf/6h_048.png",
-          "label": "02 Jan 06:00 - 12:00 UTC (+48j)"
+          "label": "02 Jan 12:00 - 18:00 UTC (+48j)"
         },
         {
           "step": 54,
           "file": "data/aifs_ens_cf/6h_054.tif",
           "img": "data/aifs_ens_cf/6h_054.png",
-          "label": "02 Jan 12:00 - 18:00 UTC (+54j)"
+          "label": "02 Jan 18:00 - 00:00 UTC (+54j)"
         },
         {
           "step": 60,
           "file": "data/aifs_ens_cf/6h_060.tif",
           "img": "data/aifs_ens_cf/6h_060.png",
-          "label": "02 Jan 18:00 - 00:00 UTC (+60j)"
+          "label": "03 Jan 00:00 - 06:00 UTC (+60j)"
         },
         {
           "step": 66,
           "file": "data/aifs_ens_cf/6h_066.tif",
           "img": "data/aifs_ens_cf/6h_066.png",
-          "label": "03 Jan 00:00 - 06:00 UTC (+66j)"
+          "label": "03 Jan 06:00 - 12:00 UTC (+66j)"
         },
         {
           "step": 72,
           "file": "data/aifs_ens_cf/6h_072.tif",
           "img": "data/aifs_ens_cf/6h_072.png",
-          "label": "03 Jan 06:00 - 12:00 UTC (+72j)"
+          "label": "03 Jan 12:00 - 18:00 UTC (+72j)"
         },
         {
           "step": 78,
           "file": "data/aifs_ens_cf/6h_078.tif",
           "img": "data/aifs_ens_cf/6h_078.png",
-          "label": "03 Jan 12:00 - 18:00 UTC (+78j)"
+          "label": "03 Jan 18:00 - 00:00 UTC (+78j)"
         },
         {
           "step": 84,
           "file": "data/aifs_ens_cf/6h_084.tif",
           "img": "data/aifs_ens_cf/6h_084.png",
-          "label": "03 Jan 18:00 - 00:00 UTC (+84j)"
+          "label": "04 Jan 00:00 - 06:00 UTC (+84j)"
         },
         {
           "step": 90,
           "file": "data/aifs_ens_cf/6h_090.tif",
           "img": "data/aifs_ens_cf/6h_090.png",
-          "label": "04 Jan 00:00 - 06:00 UTC (+90j)"
+          "label": "04 Jan 06:00 - 12:00 UTC (+90j)"
         },
         {
           "step": 96,
           "file": "data/aifs_ens_cf/6h_096.tif",
           "img": "data/aifs_ens_cf/6h_096.png",
-          "label": "04 Jan 06:00 - 12:00 UTC (+96j)"
+          "label": "04 Jan 12:00 - 18:00 UTC (+96j)"
         },
         {
           "step": 102,
           "file": "data/aifs_ens_cf/6h_102.tif",
           "img": "data/aifs_ens_cf/6h_102.png",
-          "label": "04 Jan 12:00 - 18:00 UTC (+102j)"
+          "label": "04 Jan 18:00 - 00:00 UTC (+102j)"
         },
         {
           "step": 108,
           "file": "data/aifs_ens_cf/6h_108.tif",
           "img": "data/aifs_ens_cf/6h_108.png",
-          "label": "04 Jan 18:00 - 00:00 UTC (+108j)"
+          "label": "05 Jan 00:00 - 06:00 UTC (+108j)"
         },
         {
           "step": 114,
           "file": "data/aifs_ens_cf/6h_114.tif",
           "img": "data/aifs_ens_cf/6h_114.png",
-          "label": "05 Jan 00:00 - 06:00 UTC (+114j)"
+          "label": "05 Jan 06:00 - 12:00 UTC (+114j)"
         },
         {
           "step": 120,
           "file": "data/aifs_ens_cf/6h_120.tif",
           "img": "data/aifs_ens_cf/6h_120.png",
-          "label": "05 Jan 06:00 - 12:00 UTC (+120j)"
+          "label": "05 Jan 12:00 - 18:00 UTC (+120j)"
         },
         {
           "step": 126,
           "file": "data/aifs_ens_cf/6h_126.tif",
           "img": "data/aifs_ens_cf/6h_126.png",
-          "label": "05 Jan 12:00 - 18:00 UTC (+126j)"
+          "label": "05 Jan 18:00 - 00:00 UTC (+126j)"
         },
         {
           "step": 132,
           "file": "data/aifs_ens_cf/6h_132.tif",
           "img": "data/aifs_ens_cf/6h_132.png",
-          "label": "05 Jan 18:00 - 00:00 UTC (+132j)"
+          "label": "06 Jan 00:00 - 06:00 UTC (+132j)"
         },
         {
           "step": 138,
           "file": "data/aifs_ens_cf/6h_138.tif",
           "img": "data/aifs_ens_cf/6h_138.png",
-          "label": "06 Jan 00:00 - 06:00 UTC (+138j)"
+          "label": "06 Jan 06:00 - 12:00 UTC (+138j)"
         },
         {
           "step": 144,
           "file": "data/aifs_ens_cf/6h_144.tif",
           "img": "data/aifs_ens_cf/6h_144.png",
-          "label": "06 Jan 06:00 - 12:00 UTC (+144j)"
+          "label": "06 Jan 12:00 - 18:00 UTC (+144j)"
         },
         {
           "step": 150,
           "file": "data/aifs_ens_cf/6h_150.tif",
           "img": "data/aifs_ens_cf/6h_150.png",
-          "label": "06 Jan 12:00 - 18:00 UTC (+150j)"
+          "label": "06 Jan 18:00 - 00:00 UTC (+150j)"
         },
         {
           "step": 156,
           "file": "data/aifs_ens_cf/6h_156.tif",
           "img": "data/aifs_ens_cf/6h_156.png",
-          "label": "06 Jan 18:00 - 00:00 UTC (+156j)"
+          "label": "07 Jan 00:00 - 06:00 UTC (+156j)"
         },
         {
           "step": 162,
           "file": "data/aifs_ens_cf/6h_162.tif",
           "img": "data/aifs_ens_cf/6h_162.png",
-          "label": "07 Jan 00:00 - 06:00 UTC (+162j)"
+          "label": "07 Jan 06:00 - 12:00 UTC (+162j)"
         },
         {
           "step": 168,
           "file": "data/aifs_ens_cf/6h_168.tif",
           "img": "data/aifs_ens_cf/6h_168.png",
-          "label": "07 Jan 06:00 - 12:00 UTC (+168j)"
+          "label": "07 Jan 12:00 - 18:00 UTC (+168j)"
         },
         {
           "step": 174,
           "file": "data/aifs_ens_cf/6h_174.tif",
           "img": "data/aifs_ens_cf/6h_174.png",
-          "label": "07 Jan 12:00 - 18:00 UTC (+174j)"
+          "label": "07 Jan 18:00 - 00:00 UTC (+174j)"
         },
         {
           "step": 180,
           "file": "data/aifs_ens_cf/6h_180.tif",
           "img": "data/aifs_ens_cf/6h_180.png",
-          "label": "07 Jan 18:00 - 00:00 UTC (+180j)"
+          "label": "08 Jan 00:00 - 06:00 UTC (+180j)"
         },
         {
           "step": 186,
           "file": "data/aifs_ens_cf/6h_186.tif",
           "img": "data/aifs_ens_cf/6h_186.png",
-          "label": "08 Jan 00:00 - 06:00 UTC (+186j)"
+          "label": "08 Jan 06:00 - 12:00 UTC (+186j)"
         },
         {
           "step": 192,
           "file": "data/aifs_ens_cf/6h_192.tif",
           "img": "data/aifs_ens_cf/6h_192.png",
-          "label": "08 Jan 06:00 - 12:00 UTC (+192j)"
+          "label": "08 Jan 12:00 - 18:00 UTC (+192j)"
         },
         {
           "step": 198,
           "file": "data/aifs_ens_cf/6h_198.tif",
           "img": "data/aifs_ens_cf/6h_198.png",
-          "label": "08 Jan 12:00 - 18:00 UTC (+198j)"
+          "label": "08 Jan 18:00 - 00:00 UTC (+198j)"
         },
         {
           "step": 204,
           "file": "data/aifs_ens_cf/6h_204.tif",
           "img": "data/aifs_ens_cf/6h_204.png",
-          "label": "08 Jan 18:00 - 00:00 UTC (+204j)"
+          "label": "09 Jan 00:00 - 06:00 UTC (+204j)"
         },
         {
           "step": 210,
           "file": "data/aifs_ens_cf/6h_210.tif",
           "img": "data/aifs_ens_cf/6h_210.png",
-          "label": "09 Jan 00:00 - 06:00 UTC (+210j)"
+          "label": "09 Jan 06:00 - 12:00 UTC (+210j)"
         },
         {
           "step": 216,
           "file": "data/aifs_ens_cf/6h_216.tif",
           "img": "data/aifs_ens_cf/6h_216.png",
-          "label": "09 Jan 06:00 - 12:00 UTC (+216j)"
+          "label": "09 Jan 12:00 - 18:00 UTC (+216j)"
         },
         {
           "step": 222,
           "file": "data/aifs_ens_cf/6h_222.tif",
           "img": "data/aifs_ens_cf/6h_222.png",
-          "label": "09 Jan 12:00 - 18:00 UTC (+222j)"
+          "label": "09 Jan 18:00 - 00:00 UTC (+222j)"
         },
         {
           "step": 228,
           "file": "data/aifs_ens_cf/6h_228.tif",
           "img": "data/aifs_ens_cf/6h_228.png",
-          "label": "09 Jan 18:00 - 00:00 UTC (+228j)"
+          "label": "10 Jan 00:00 - 06:00 UTC (+228j)"
         },
         {
           "step": 234,
           "file": "data/aifs_ens_cf/6h_234.tif",
           "img": "data/aifs_ens_cf/6h_234.png",
-          "label": "10 Jan 00:00 - 06:00 UTC (+234j)"
+          "label": "10 Jan 06:00 - 12:00 UTC (+234j)"
         },
         {
           "step": 240,
           "file": "data/aifs_ens_cf/6h_240.tif",
           "img": "data/aifs_ens_cf/6h_240.png",
-          "label": "10 Jan 06:00 - 12:00 UTC (+240j)"
+          "label": "10 Jan 12:00 - 18:00 UTC (+240j)"
         },
         {
           "step": 246,
           "file": "data/aifs_ens_cf/6h_246.tif",
           "img": "data/aifs_ens_cf/6h_246.png",
-          "label": "10 Jan 12:00 - 18:00 UTC (+246j)"
+          "label": "10 Jan 18:00 - 00:00 UTC (+246j)"
         },
         {
           "step": 252,
           "file": "data/aifs_ens_cf/6h_252.tif",
           "img": "data/aifs_ens_cf/6h_252.png",
-          "label": "10 Jan 18:00 - 00:00 UTC (+252j)"
+          "label": "11 Jan 00:00 - 06:00 UTC (+252j)"
         },
         {
           "step": 258,
           "file": "data/aifs_ens_cf/6h_258.tif",
           "img": "data/aifs_ens_cf/6h_258.png",
-          "label": "11 Jan 00:00 - 06:00 UTC (+258j)"
+          "label": "11 Jan 06:00 - 12:00 UTC (+258j)"
         },
         {
           "step": 264,
           "file": "data/aifs_ens_cf/6h_264.tif",
           "img": "data/aifs_ens_cf/6h_264.png",
-          "label": "11 Jan 06:00 - 12:00 UTC (+264j)"
+          "label": "11 Jan 12:00 - 18:00 UTC (+264j)"
         },
         {
           "step": 270,
           "file": "data/aifs_ens_cf/6h_270.tif",
           "img": "data/aifs_ens_cf/6h_270.png",
-          "label": "11 Jan 12:00 - 18:00 UTC (+270j)"
+          "label": "11 Jan 18:00 - 00:00 UTC (+270j)"
         },
         {
           "step": 276,
           "file": "data/aifs_ens_cf/6h_276.tif",
           "img": "data/aifs_ens_cf/6h_276.png",
-          "label": "11 Jan 18:00 - 00:00 UTC (+276j)"
+          "label": "12 Jan 00:00 - 06:00 UTC (+276j)"
         },
         {
           "step": 282,
           "file": "data/aifs_ens_cf/6h_282.tif",
           "img": "data/aifs_ens_cf/6h_282.png",
-          "label": "12 Jan 00:00 - 06:00 UTC (+282j)"
+          "label": "12 Jan 06:00 - 12:00 UTC (+282j)"
         },
         {
           "step": 288,
           "file": "data/aifs_ens_cf/6h_288.tif",
           "img": "data/aifs_ens_cf/6h_288.png",
-          "label": "12 Jan 06:00 - 12:00 UTC (+288j)"
+          "label": "12 Jan 12:00 - 18:00 UTC (+288j)"
         },
         {
           "step": 294,
           "file": "data/aifs_ens_cf/6h_294.tif",
           "img": "data/aifs_ens_cf/6h_294.png",
-          "label": "12 Jan 12:00 - 18:00 UTC (+294j)"
+          "label": "12 Jan 18:00 - 00:00 UTC (+294j)"
         },
         {
           "step": 300,
           "file": "data/aifs_ens_cf/6h_300.tif",
           "img": "data/aifs_ens_cf/6h_300.png",
-          "label": "12 Jan 18:00 - 00:00 UTC (+300j)"
+          "label": "13 Jan 00:00 - 06:00 UTC (+300j)"
         },
         {
           "step": 306,
           "file": "data/aifs_ens_cf/6h_306.tif",
           "img": "data/aifs_ens_cf/6h_306.png",
-          "label": "13 Jan 00:00 - 06:00 UTC (+306j)"
+          "label": "13 Jan 06:00 - 12:00 UTC (+306j)"
         },
         {
           "step": 312,
           "file": "data/aifs_ens_cf/6h_312.tif",
           "img": "data/aifs_ens_cf/6h_312.png",
-          "label": "13 Jan 06:00 - 12:00 UTC (+312j)"
+          "label": "13 Jan 12:00 - 18:00 UTC (+312j)"
         },
         {
           "step": 318,
           "file": "data/aifs_ens_cf/6h_318.tif",
           "img": "data/aifs_ens_cf/6h_318.png",
-          "label": "13 Jan 12:00 - 18:00 UTC (+318j)"
+          "label": "13 Jan 18:00 - 00:00 UTC (+318j)"
         },
         {
           "step": 324,
           "file": "data/aifs_ens_cf/6h_324.tif",
           "img": "data/aifs_ens_cf/6h_324.png",
-          "label": "13 Jan 18:00 - 00:00 UTC (+324j)"
+          "label": "14 Jan 00:00 - 06:00 UTC (+324j)"
         },
         {
           "step": 330,
           "file": "data/aifs_ens_cf/6h_330.tif",
           "img": "data/aifs_ens_cf/6h_330.png",
-          "label": "14 Jan 00:00 - 06:00 UTC (+330j)"
+          "label": "14 Jan 06:00 - 12:00 UTC (+330j)"
         },
         {
           "step": 336,
           "file": "data/aifs_ens_cf/6h_336.tif",
           "img": "data/aifs_ens_cf/6h_336.png",
-          "label": "14 Jan 06:00 - 12:00 UTC (+336j)"
+          "label": "14 Jan 12:00 - 18:00 UTC (+336j)"
         },
         {
           "step": 342,
           "file": "data/aifs_ens_cf/6h_342.tif",
           "img": "data/aifs_ens_cf/6h_342.png",
-          "label": "14 Jan 12:00 - 18:00 UTC (+342j)"
+          "label": "14 Jan 18:00 - 00:00 UTC (+342j)"
         },
         {
           "step": 348,
           "file": "data/aifs_ens_cf/6h_348.tif",
           "img": "data/aifs_ens_cf/6h_348.png",
-          "label": "14 Jan 18:00 - 00:00 UTC (+348j)"
+          "label": "15 Jan 00:00 - 06:00 UTC (+348j)"
         },
         {
           "step": 354,
           "file": "data/aifs_ens_cf/6h_354.tif",
           "img": "data/aifs_ens_cf/6h_354.png",
-          "label": "15 Jan 00:00 - 06:00 UTC (+354j)"
+          "label": "15 Jan 06:00 - 12:00 UTC (+354j)"
         },
         {
           "step": 360,
           "file": "data/aifs_ens_cf/6h_360.tif",
           "img": "data/aifs_ens_cf/6h_360.png",
-          "label": "15 Jan 06:00 - 12:00 UTC (+360j)"
+          "label": "15 Jan 12:00 - 18:00 UTC (+360j)"
         }
       ],
       "rain_24h": [
         {
-          "step": 36,
-          "file": "data/aifs_ens_cf/24h_036.tif",
-          "img": "data/aifs_ens_cf/24h_036.png",
+          "step": 30,
+          "file": "data/aifs_ens_cf/24h_030.tif",
+          "img": "data/aifs_ens_cf/24h_030.png",
           "label": "01 Jan 00:00 - 02 Jan 00:00 UTC"
         },
         {
-          "step": 60,
-          "file": "data/aifs_ens_cf/24h_060.tif",
-          "img": "data/aifs_ens_cf/24h_060.png",
+          "step": 54,
+          "file": "data/aifs_ens_cf/24h_054.tif",
+          "img": "data/aifs_ens_cf/24h_054.png",
           "label": "02 Jan 00:00 - 03 Jan 00:00 UTC"
         },
         {
-          "step": 84,
-          "file": "data/aifs_ens_cf/24h_084.tif",
-          "img": "data/aifs_ens_cf/24h_084.png",
+          "step": 78,
+          "file": "data/aifs_ens_cf/24h_078.tif",
+          "img": "data/aifs_ens_cf/24h_078.png",
           "label": "03 Jan 00:00 - 04 Jan 00:00 UTC"
         },
         {
-          "step": 108,
-          "file": "data/aifs_ens_cf/24h_108.tif",
-          "img": "data/aifs_ens_cf/24h_108.png",
+          "step": 102,
+          "file": "data/aifs_ens_cf/24h_102.tif",
+          "img": "data/aifs_ens_cf/24h_102.png",
           "label": "04 Jan 00:00 - 05 Jan 00:00 UTC"
         },
         {
-          "step": 132,
-          "file": "data/aifs_ens_cf/24h_132.tif",
-          "img": "data/aifs_ens_cf/24h_132.png",
+          "step": 126,
+          "file": "data/aifs_ens_cf/24h_126.tif",
+          "img": "data/aifs_ens_cf/24h_126.png",
           "label": "05 Jan 00:00 - 06 Jan 00:00 UTC"
         },
         {
-          "step": 156,
-          "file": "data/aifs_ens_cf/24h_156.tif",
-          "img": "data/aifs_ens_cf/24h_156.png",
+          "step": 150,
+          "file": "data/aifs_ens_cf/24h_150.tif",
+          "img": "data/aifs_ens_cf/24h_150.png",
           "label": "06 Jan 00:00 - 07 Jan 00:00 UTC"
         },
         {
-          "step": 180,
-          "file": "data/aifs_ens_cf/24h_180.tif",
-          "img": "data/aifs_ens_cf/24h_180.png",
+          "step": 174,
+          "file": "data/aifs_ens_cf/24h_174.tif",
+          "img": "data/aifs_ens_cf/24h_174.png",
           "label": "07 Jan 00:00 - 08 Jan 00:00 UTC"
         },
         {
-          "step": 204,
-          "file": "data/aifs_ens_cf/24h_204.tif",
-          "img": "data/aifs_ens_cf/24h_204.png",
+          "step": 198,
+          "file": "data/aifs_ens_cf/24h_198.tif",
+          "img": "data/aifs_ens_cf/24h_198.png",
           "label": "08 Jan 00:00 - 09 Jan 00:00 UTC"
         },
         {
-          "step": 228,
-          "file": "data/aifs_ens_cf/24h_228.tif",
-          "img": "data/aifs_ens_cf/24h_228.png",
+          "step": 222,
+          "file": "data/aifs_ens_cf/24h_222.tif",
+          "img": "data/aifs_ens_cf/24h_222.png",
           "label": "09 Jan 00:00 - 10 Jan 00:00 UTC"
         },
         {
-          "step": 252,
-          "file": "data/aifs_ens_cf/24h_252.tif",
-          "img": "data/aifs_ens_cf/24h_252.png",
+          "step": 246,
+          "file": "data/aifs_ens_cf/24h_246.tif",
+          "img": "data/aifs_ens_cf/24h_246.png",
           "label": "10 Jan 00:00 - 11 Jan 00:00 UTC"
         },
         {
-          "step": 276,
-          "file": "data/aifs_ens_cf/24h_276.tif",
-          "img": "data/aifs_ens_cf/24h_276.png",
+          "step": 270,
+          "file": "data/aifs_ens_cf/24h_270.tif",
+          "img": "data/aifs_ens_cf/24h_270.png",
           "label": "11 Jan 00:00 - 12 Jan 00:00 UTC"
         },
         {
-          "step": 300,
-          "file": "data/aifs_ens_cf/24h_300.tif",
-          "img": "data/aifs_ens_cf/24h_300.png",
+          "step": 294,
+          "file": "data/aifs_ens_cf/24h_294.tif",
+          "img": "data/aifs_ens_cf/24h_294.png",
           "label": "12 Jan 00:00 - 13 Jan 00:00 UTC"
         },
         {
-          "step": 324,
-          "file": "data/aifs_ens_cf/24h_324.tif",
-          "img": "data/aifs_ens_cf/24h_324.png",
+          "step": 318,
+          "file": "data/aifs_ens_cf/24h_318.tif",
+          "img": "data/aifs_ens_cf/24h_318.png",
           "label": "13 Jan 00:00 - 14 Jan 00:00 UTC"
         },
         {
-          "step": 348,
-          "file": "data/aifs_ens_cf/24h_348.tif",
-          "img": "data/aifs_ens_cf/24h_348.png",
+          "step": 342,
+          "file": "data/aifs_ens_cf/24h_342.tif",
+          "img": "data/aifs_ens_cf/24h_342.png",
           "label": "14 Jan 00:00 - 15 Jan 00:00 UTC"
         }
       ]
     },
     "ifs_hres": {
       "label": "IFS HRES (0.1\u00b0)",
-      "run_utc": "2026-12-31 12:00 UTC",
+      "run_utc": "2026-12-31 18:00 UTC",
       "bounds": [
         [
           -23.0,
@@ -943,296 +943,296 @@
           "step": 6,
           "file": "data/ifs_hres/6h_006.tif",
           "img": "data/ifs_hres/6h_006.png",
-          "label": "31 Dec 12:00 - 18:00 UTC (+6j)"
+          "label": "31 Dec 18:00 - 00:00 UTC (+6j)"
         },
         {
           "step": 12,
           "file": "data/ifs_hres/6h_012.tif",
           "img": "data/ifs_hres/6h_012.png",
-          "label": "31 Dec 18:00 - 00:00 UTC (+12j)"
+          "label": "01 Jan 00:00 - 06:00 UTC (+12j)"
         },
         {
           "step": 18,
           "file": "data/ifs_hres/6h_018.tif",
           "img": "data/ifs_hres/6h_018.png",
-          "label": "01 Jan 00:00 - 06:00 UTC (+18j)"
+          "label": "01 Jan 06:00 - 12:00 UTC (+18j)"
         },
         {
           "step": 24,
           "file": "data/ifs_hres/6h_024.tif",
           "img": "data/ifs_hres/6h_024.png",
-          "label": "01 Jan 06:00 - 12:00 UTC (+24j)"
+          "label": "01 Jan 12:00 - 18:00 UTC (+24j)"
         },
         {
           "step": 30,
           "file": "data/ifs_hres/6h_030.tif",
           "img": "data/ifs_hres/6h_030.png",
-          "label": "01 Jan 12:00 - 18:00 UTC (+30j)"
+          "label": "01 Jan 18:00 - 00:00 UTC (+30j)"
         },
         {
           "step": 36,
           "file": "data/ifs_hres/6h_036.tif",
           "img": "data/ifs_hres/6h_036.png",
-          "label": "01 Jan 18:00 - 00:00 UTC (+36j)"
+          "label": "02 Jan 00:00 - 06:00 UTC (+36j)"
         },
         {
           "step": 42,
           "file": "data/ifs_hres/6h_042.tif",
           "img": "data/ifs_hres/6h_042.png",
-          "label": "02 Jan 00:00 - 06:00 UTC (+42j)"
+          "label": "02 Jan 06:00 - 12:00 UTC (+42j)"
         },
         {
           "step": 48,
           "file": "data/ifs_hres/6h_048.tif",
           "img": "data/ifs_hres/6h_048.png",
-          "label": "02 Jan 06:00 - 12:00 UTC (+48j)"
+          "label": "02 Jan 12:00 - 18:00 UTC (+48j)"
         },
         {
           "step": 54,
           "file": "data/ifs_hres/6h_054.tif",
           "img": "data/ifs_hres/6h_054.png",
-          "label": "02 Jan 12:00 - 18:00 UTC (+54j)"
+          "label": "02 Jan 18:00 - 00:00 UTC (+54j)"
         },
         {
           "step": 60,
           "file": "data/ifs_hres/6h_060.tif",
           "img": "data/ifs_hres/6h_060.png",
-          "label": "02 Jan 18:00 - 00:00 UTC (+60j)"
+          "label": "03 Jan 00:00 - 06:00 UTC (+60j)"
         },
         {
           "step": 66,
           "file": "data/ifs_hres/6h_066.tif",
           "img": "data/ifs_hres/6h_066.png",
-          "label": "03 Jan 00:00 - 06:00 UTC (+66j)"
+          "label": "03 Jan 06:00 - 12:00 UTC (+66j)"
         },
         {
           "step": 72,
           "file": "data/ifs_hres/6h_072.tif",
           "img": "data/ifs_hres/6h_072.png",
-          "label": "03 Jan 06:00 - 12:00 UTC (+72j)"
+          "label": "03 Jan 12:00 - 18:00 UTC (+72j)"
         },
         {
           "step": 78,
           "file": "data/ifs_hres/6h_078.tif",
           "img": "data/ifs_hres/6h_078.png",
-          "label": "03 Jan 12:00 - 18:00 UTC (+78j)"
+          "label": "03 Jan 18:00 - 00:00 UTC (+78j)"
         },
         {
           "step": 84,
           "file": "data/ifs_hres/6h_084.tif",
           "img": "data/ifs_hres/6h_084.png",
-          "label": "03 Jan 18:00 - 00:00 UTC (+84j)"
+          "label": "04 Jan 00:00 - 06:00 UTC (+84j)"
         },
         {
           "step": 90,
           "file": "data/ifs_hres/6h_090.tif",
           "img": "data/ifs_hres/6h_090.png",
-          "label": "04 Jan 00:00 - 06:00 UTC (+90j)"
+          "label": "04 Jan 06:00 - 12:00 UTC (+90j)"
         },
         {
           "step": 96,
           "file": "data/ifs_hres/6h_096.tif",
           "img": "data/ifs_hres/6h_096.png",
-          "label": "04 Jan 06:00 - 12:00 UTC (+96j)"
+          "label": "04 Jan 12:00 - 18:00 UTC (+96j)"
         },
         {
           "step": 102,
           "file": "data/ifs_hres/6h_102.tif",
           "img": "data/ifs_hres/6h_102.png",
-          "label": "04 Jan 12:00 - 18:00 UTC (+102j)"
+          "label": "04 Jan 18:00 - 00:00 UTC (+102j)"
         },
         {
           "step": 108,
           "file": "data/ifs_hres/6h_108.tif",
           "img": "data/ifs_hres/6h_108.png",
-          "label": "04 Jan 18:00 - 00:00 UTC (+108j)"
+          "label": "05 Jan 00:00 - 06:00 UTC (+108j)"
         },
         {
           "step": 114,
           "file": "data/ifs_hres/6h_114.tif",
           "img": "data/ifs_hres/6h_114.png",
-          "label": "05 Jan 00:00 - 06:00 UTC (+114j)"
+          "label": "05 Jan 06:00 - 12:00 UTC (+114j)"
         },
         {
           "step": 120,
           "file": "data/ifs_hres/6h_120.tif",
           "img": "data/ifs_hres/6h_120.png",
-          "label": "05 Jan 06:00 - 12:00 UTC (+120j)"
+          "label": "05 Jan 12:00 - 18:00 UTC (+120j)"
         },
         {
           "step": 126,
           "file": "data/ifs_hres/6h_126.tif",
           "img": "data/ifs_hres/6h_126.png",
-          "label": "05 Jan 12:00 - 18:00 UTC (+126j)"
+          "label": "05 Jan 18:00 - 00:00 UTC (+126j)"
         },
         {
           "step": 132,
           "file": "data/ifs_hres/6h_132.tif",
           "img": "data/ifs_hres/6h_132.png",
-          "label": "05 Jan 18:00 - 00:00 UTC (+132j)"
+          "label": "06 Jan 00:00 - 06:00 UTC (+132j)"
         },
         {
           "step": 138,
           "file": "data/ifs_hres/6h_138.tif",
           "img": "data/ifs_hres/6h_138.png",
-          "label": "06 Jan 00:00 - 06:00 UTC (+138j)"
+          "label": "06 Jan 06:00 - 12:00 UTC (+138j)"
         },
         {
           "step": 144,
           "file": "data/ifs_hres/6h_144.tif",
           "img": "data/ifs_hres/6h_144.png",
-          "label": "06 Jan 06:00 - 12:00 UTC (+144j)"
+          "label": "06 Jan 12:00 - 18:00 UTC (+144j)"
         },
         {
           "step": 150,
           "file": "data/ifs_hres/6h_150.tif",
           "img": "data/ifs_hres/6h_150.png",
-          "label": "06 Jan 12:00 - 18:00 UTC (+150j)"
+          "label": "06 Jan 18:00 - 00:00 UTC (+150j)"
         },
         {
           "step": 156,
           "file": "data/ifs_hres/6h_156.tif",
           "img": "data/ifs_hres/6h_156.png",
-          "label": "06 Jan 18:00 - 00:00 UTC (+156j)"
+          "label": "07 Jan 00:00 - 06:00 UTC (+156j)"
         },
         {
           "step": 162,
           "file": "data/ifs_hres/6h_162.tif",
           "img": "data/ifs_hres/6h_162.png",
-          "label": "07 Jan 00:00 - 06:00 UTC (+162j)"
+          "label": "07 Jan 06:00 - 12:00 UTC (+162j)"
         },
         {
           "step": 168,
           "file": "data/ifs_hres/6h_168.tif",
           "img": "data/ifs_hres/6h_168.png",
-          "label": "07 Jan 06:00 - 12:00 UTC (+168j)"
+          "label": "07 Jan 12:00 - 18:00 UTC (+168j)"
         },
         {
           "step": 174,
           "file": "data/ifs_hres/6h_174.tif",
           "img": "data/ifs_hres/6h_174.png",
-          "label": "07 Jan 12:00 - 18:00 UTC (+174j)"
+          "label": "07 Jan 18:00 - 00:00 UTC (+174j)"
         },
         {
           "step": 180,
           "file": "data/ifs_hres/6h_180.tif",
           "img": "data/ifs_hres/6h_180.png",
-          "label": "07 Jan 18:00 - 00:00 UTC (+180j)"
+          "label": "08 Jan 00:00 - 06:00 UTC (+180j)"
         },
         {
           "step": 186,
           "file": "data/ifs_hres/6h_186.tif",
           "img": "data/ifs_hres/6h_186.png",
-          "label": "08 Jan 00:00 - 06:00 UTC (+186j)"
+          "label": "08 Jan 06:00 - 12:00 UTC (+186j)"
         },
         {
           "step": 192,
           "file": "data/ifs_hres/6h_192.tif",
           "img": "data/ifs_hres/6h_192.png",
-          "label": "08 Jan 06:00 - 12:00 UTC (+192j)"
+          "label": "08 Jan 12:00 - 18:00 UTC (+192j)"
         },
         {
           "step": 198,
           "file": "data/ifs_hres/6h_198.tif",
           "img": "data/ifs_hres/6h_198.png",
-          "label": "08 Jan 12:00 - 18:00 UTC (+198j)"
+          "label": "08 Jan 18:00 - 00:00 UTC (+198j)"
         },
         {
           "step": 204,
           "file": "data/ifs_hres/6h_204.tif",
           "img": "data/ifs_hres/6h_204.png",
-          "label": "08 Jan 18:00 - 00:00 UTC (+204j)"
+          "label": "09 Jan 00:00 - 06:00 UTC (+204j)"
         },
         {
           "step": 210,
           "file": "data/ifs_hres/6h_210.tif",
           "img": "data/ifs_hres/6h_210.png",
-          "label": "09 Jan 00:00 - 06:00 UTC (+210j)"
+          "label": "09 Jan 06:00 - 12:00 UTC (+210j)"
         },
         {
           "step": 216,
           "file": "data/ifs_hres/6h_216.tif",
           "img": "data/ifs_hres/6h_216.png",
-          "label": "09 Jan 06:00 - 12:00 UTC (+216j)"
+          "label": "09 Jan 12:00 - 18:00 UTC (+216j)"
         },
         {
           "step": 222,
           "file": "data/ifs_hres/6h_222.tif",
           "img": "data/ifs_hres/6h_222.png",
-          "label": "09 Jan 12:00 - 18:00 UTC (+222j)"
+          "label": "09 Jan 18:00 - 00:00 UTC (+222j)"
         },
         {
           "step": 228,
           "file": "data/ifs_hres/6h_228.tif",
           "img": "data/ifs_hres/6h_228.png",
-          "label": "09 Jan 18:00 - 00:00 UTC (+228j)"
+          "label": "10 Jan 00:00 - 06:00 UTC (+228j)"
         },
         {
           "step": 234,
           "file": "data/ifs_hres/6h_234.tif",
           "img": "data/ifs_hres/6h_234.png",
-          "label": "10 Jan 00:00 - 06:00 UTC (+234j)"
+          "label": "10 Jan 06:00 - 12:00 UTC (+234j)"
         },
         {
           "step": 240,
           "file": "data/ifs_hres/6h_240.tif",
           "img": "data/ifs_hres/6h_240.png",
-          "label": "10 Jan 06:00 - 12:00 UTC (+240j)"
+          "label": "10 Jan 12:00 - 18:00 UTC (+240j)"
         }
       ],
       "rain_24h": [
         {
-          "step": 36,
-          "file": "data/ifs_hres/24h_036.tif",
-          "img": "data/ifs_hres/24h_036.png",
+          "step": 30,
+          "file": "data/ifs_hres/24h_030.tif",
+          "img": "data/ifs_hres/24h_030.png",
           "label": "01 Jan 00:00 - 02 Jan 00:00 UTC"
         },
         {
-          "step": 60,
-          "file": "data/ifs_hres/24h_060.tif",
-          "img": "data/ifs_hres/24h_060.png",
+          "step": 54,
+          "file": "data/ifs_hres/24h_054.tif",
+          "img": "data/ifs_hres/24h_054.png",
           "label": "02 Jan 00:00 - 03 Jan 00:00 UTC"
         },
         {
-          "step": 84,
-          "file": "data/ifs_hres/24h_084.tif",
-          "img": "data/ifs_hres/24h_084.png",
+          "step": 78,
+          "file": "data/ifs_hres/24h_078.tif",
+          "img": "data/ifs_hres/24h_078.png",
           "label": "03 Jan 00:00 - 04 Jan 00:00 UTC"
         },
         {
-          "step": 108,
-          "file": "data/ifs_hres/24h_108.tif",
-          "img": "data/ifs_hres/24h_108.png",
+          "step": 102,
+          "file": "data/ifs_hres/24h_102.tif",
+          "img": "data/ifs_hres/24h_102.png",
           "label": "04 Jan 00:00 - 05 Jan 00:00 UTC"
         },
         {
-          "step": 132,
-          "file": "data/ifs_hres/24h_132.tif",
-          "img": "data/ifs_hres/24h_132.png",
+          "step": 126,
+          "file": "data/ifs_hres/24h_126.tif",
+          "img": "data/ifs_hres/24h_126.png",
           "label": "05 Jan 00:00 - 06 Jan 00:00 UTC"
         },
         {
-          "step": 156,
-          "file": "data/ifs_hres/24h_156.tif",
-          "img": "data/ifs_hres/24h_156.png",
+          "step": 150,
+          "file": "data/ifs_hres/24h_150.tif",
+          "img": "data/ifs_hres/24h_150.png",
           "label": "06 Jan 00:00 - 07 Jan 00:00 UTC"
         },
         {
-          "step": 180,
-          "file": "data/ifs_hres/24h_180.tif",
-          "img": "data/ifs_hres/24h_180.png",
+          "step": 174,
+          "file": "data/ifs_hres/24h_174.tif",
+          "img": "data/ifs_hres/24h_174.png",
           "label": "07 Jan 00:00 - 08 Jan 00:00 UTC"
         },
         {
-          "step": 204,
-          "file": "data/ifs_hres/24h_204.tif",
-          "img": "data/ifs_hres/24h_204.png",
+          "step": 198,
+          "file": "data/ifs_hres/24h_198.tif",
+          "img": "data/ifs_hres/24h_198.png",
           "label": "08 Jan 00:00 - 09 Jan 00:00 UTC"
         },
         {
-          "step": 228,
-          "file": "data/ifs_hres/24h_228.tif",
-          "img": "data/ifs_hres/24h_228.png",
+          "step": 222,
+          "file": "data/ifs_hres/24h_222.tif",
+          "img": "data/ifs_hres/24h_222.png",
           "label": "09 Jan 00:00 - 10 Jan 00:00 UTC"
         }
       ]
